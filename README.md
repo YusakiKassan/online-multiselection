@@ -1,45 +1,49 @@
 # Online Multiselection under Partial Information
 
-> OpenAI Codex contributed substantially to the problem formulation, algorithm design, proofs, and writing. Independent human verification is pending. See the AI methodology statement on page 47.
+> [!IMPORTANT]
+> **On any comparison DAG**, online multiselection takes **$O(n+m+\log M)$ total time with high probability**. The algorithm always returns the correct labels.
+>
+> **On rooted forests**, we achieve **$\Theta(n+\log M)$ deterministic worst-case time**, which is optimal.
+>
+> We start with $n$ distinct keys and $m$ known comparisons. Each request asks for the $b$ smallest remaining keys in any order. **$M$ counts the possible sequences of unordered batches** for the requested sizes.
 
-**[Read the preprint (PDF, 48 pages)](online-multiselection.pdf)** · [TeX](online-multiselection.tex) · [Source archive](online-multiselection-source.zip) · [Lean proofs for forests](companion/forest-multiselection-lean.zip)
+**[Read the preprint (PDF, 48 pages)](online-multiselection.pdf)** · [TeX](online-multiselection.tex) · [Source archive](online-multiselection-source.zip) · [DAG proofs](companion/dag/) · [Forest proofs](companion/forest-multiselection-lean.zip) · [Experiments](experiments/)
 
-Suppose a directed acyclic graph records some known comparisons among distinct keys.
-Each request asks for the labels of the smallest $b$ remaining keys, in any order.
-The next request arrives only after the current batch has been returned.
-How much work can we save by using the known comparisons and leaving each batch unordered?
+**OpenAI Codex** contributed substantially to the problem formulation, algorithm design, proofs, and writing. Independent human verification is pending. See the AI methodology statement on page 47.
 
-## What counts as a different answer?
+## Why counting batch answers matters
 
-Fix the batch sizes that were actually requested. Cut each compatible total order
-into batches of those sizes and forget the order **within** each batch.
-Let $M$ count the distinct sequences of sets that remain.
+The algorithm must return the current batch before learning the next batch size.
+Future requests can depend on earlier answers.
+Two compatible total orders give the same answer whenever they differ only
+within batches.
 
-For example, suppose every key in one group of $k$ keys is smaller than every
-key in a second group of the same size. Nothing else is known. There are
-$(k!)^2$ possible orders. Two requests of size $k$ have just one possible
-answer sequence. With singleton requests, every order gives a different sequence.
+**A sparse DAG can allow $2^{\Theta(n\log n)}$ total orders yet force a single
+batch sequence.** On this family, $m=O(n)$ and $M=1$, so the time bound is
+linear with high probability. Fully sorting the same keys requires
+$\Omega(n\log n)$ comparisons in the worst case.
+
+Figure 1 on page 3 gives the construction. Place a separator between each
+pair of consecutive groups of $k$ keys. Every key in the earlier group
+precedes the separator, which precedes every key in the next group.
+With $k$ groups there are $(k!)^k$ compatible orders. Request each group
+as one batch and each separator alone. All those orders give the same output.
 
 ## Results
 
-The paper measures total time through exhaustion on a comparison word RAM,
-including preprocessing and writing all labels. Here $n$ counts keys and $m$ counts
-input edge records. Neither algorithm needs to compute $M$.
+Both bounds include preprocessing and writing all $n$ labels on a comparison
+word RAM. Neither algorithm needs to compute $M$.
 
-| Known comparisons | Total time | Working space |
-| --- | --- | --- |
-| Arbitrary DAG, Theorem 1 | $O(n+m+\log M)$ with high probability | $O(n+m)$ words |
-| Rooted forest, Theorem 2 | $\Theta(n+\log M)$ deterministic worst case | $O(n)$ words |
-
-The randomized algorithm always terminates and answers correctly. For each graph
-and compatible key order fixed before sampling, the time bound holds with
-probability at least $1-O(n^{-3})$ simultaneously for all exhausting request
-sequences, including adaptive ones. The bound is asymptotic. The construction
-falls back to sorting for $n < 2^{2^{27}}$ (pp. 2 and 25).
-
-The forest bound is optimal in the worst case over compatible orders for each
-fixed forest and sequence of batch sizes. Each tree may orient its edges
-uniformly toward or away from its root.
+- **The DAG algorithm (Theorem 1)** uses $O(n+m)$ working words. For each graph
+  and compatible key order fixed before sampling, a single event of probability
+  at least $1-O(n^{-3})$ gives the time bound simultaneously for every request
+  sequence exhausting the input. This is an asymptotic result. The construction
+  falls back to sorting for $n < 2^{2^{27}}$ (pp. 2 and 25).
+- **The forest algorithm (Theorem 2)** uses $O(n)$ auxiliary words.
+  Fix a forest and the batch sizes. Every deterministic comparison tree needs
+  at least $\lceil\log_2 M\rceil$ comparisons on some compatible order,
+  in addition to the $n$ label writes. Each component may orient its edges
+  uniformly toward or away from its root.
 
 ## Reading guide
 
