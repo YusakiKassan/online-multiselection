@@ -59,6 +59,14 @@ uniformly toward or away from its root.
 - [Forest proofs](companion/forest-multiselection-lean.zip) are the snapshot identified
   on page 47. The DAG development is a separate supplement.
 
+## Engineering experiments
+
+The [experimental report](experiments/) includes a runnable forest benchmark,
+timing data and a Python analysis. The soft-heap prototype lost all 36 main
+comparisons. Separate experiments on sorted runs show when avoiding a full
+sort can pay off, and when cached keys or overlapping ranges reverse the result.
+These measurements do not cover the randomized DAG algorithm.
+
 ## Reproducing the paper
 
 Run `bash check-paper.sh` with Bash, GNU coreutils, Info-ZIP and a full
