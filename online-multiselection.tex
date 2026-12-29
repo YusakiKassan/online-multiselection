@@ -1,0 +1,3579 @@
+% Compile with pdfLaTeX until references stabilize. All proofs, diagrams and references are inline.
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\usepackage[margin=26mm,top=26mm,bottom=26mm,headheight=15pt,headsep=13pt]{geometry}
+% Map large PDF math delimiters and operators to searchable text.
+\ifdefined\pdfglyphtounicode
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{slashbigg}{002F}
+\pdfglyphtounicode{summationtext}{2211}
+\pdfglyphtounicode{summationdisplay}{2211}
+\pdfglyphtounicode{integraltext}{222B}
+\pdfglyphtounicode{integraldisplay}{222B}
+\pdfglyphtounicode{producttext}{220F}
+\pdfglyphtounicode{productdisplay}{220F}
+\fi
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage{booktabs,xcolor,fancyhdr,enumitem,tikz}
+\usepackage[font=small,labelfont=bf]{caption}
+\definecolor{ink}{HTML}{173B54}
+\definecolor{teal}{HTML}{07685F}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=teal,urlcolor=teal,
+ pdftitle={Online Multiselection under Partial Information},
+ pdfauthor={},pdfcreator={},pdfproducer={},bookmarksnumbered=true]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Online Multiselection under Partial Information}
+\fancyhead[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlist{leftmargin=1.8em,itemsep=2pt,parsep=1pt,topsep=4pt}
+\setlength{\parskip}{2pt plus .5pt}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\clubpenalty=7000 \widowpenalty=7000 \displaywidowpenalty=7000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\step}[1]{\par\medskip\noindent{\color{teal}\bfseries #1.}\enspace}
+\newcommand{\lp}{\log^{+}\!}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ok}{\mathrm{ok}}
+\newcommand{\Near}{\mathrm{near}}
+\newcommand{\Skip}{\mathrm{skip}}
+\newcommand{\proc}[1]{\textnormal{\textsc{#1}}}
+\newenvironment{procedure}[1]{\par\medskip\noindent\begin{minipage}{\linewidth}
+\hrule height .55pt\smallskip\noindent\textbf{\color{ink}#1}\par
+\small\begin{enumerate}[label=\textcolor{teal}{\arabic*},leftmargin=1.9em,itemsep=2pt,topsep=3pt]}
+{\end{enumerate}\smallskip\hrule height .35pt\end{minipage}\par\medskip}
+\usepackage{bookmark}
+\colorlet{accent}{teal}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\lgp}{\log^{+}}
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\setlength{\textfloatsep}{16pt plus 4pt minus 4pt}
+\setlength{\intextsep}{14pt plus 4pt minus 4pt}
+\renewcommand{\topfraction}{.84}
+\renewcommand{\bottomfraction}{.66}
+\renewcommand{\textfraction}{.14}
+\setcounter{tocdepth}{2}
+
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[0]{Online Multiselection under Partial Information}{title}
+\vspace*{29mm}
+\begin{center}
+{\color{ink}\fontsize{24}{29}\selectfont\bfseries
+Online Multiselection\\[3pt]under Partial Information\par}
+\vspace{10mm}
+{\color{teal}\rule{30mm}{.7pt}}
+\end{center}
+\vspace{6mm}
+\begin{center}
+\begin{minipage}{.89\linewidth}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{5pt}
+{\centering\color{ink}\large\bfseries Abstract\par}
+\medskip
+\noindent
+A directed acyclic graph records $m$ known comparisons among $n$ distinct
+keys. Each request specifies how many of the smallest remaining keys to
+return. We must report their labels, in any order, before seeing the next
+request. How much can we save by exploiting both the known comparisons
+and the freedom to leave each batch unordered?
+
+For the realized batch sizes, let $M$ count the distinct sequences of
+batch sets induced by the linear extensions of the input graph.
+We give a randomized comparison word RAM algorithm that always terminates
+and answers correctly. For each graph and compatible key order fixed before
+sampling, with probability $1-O(n^{-3})$ the total time is
+$O(n+m+\log M)$ simultaneously for all request sequences exhausting the
+input. The algorithm uses $O(n+m)$ working words. Preprocessing is included
+and may compare keys.
+
+For rooted forests we give a deterministic algorithm with optimal
+worst-case total time $\Theta(n+\log M)$ and $O(n)$ auxiliary words.
+This guarantee also holds when the edges in each component point uniformly
+toward or away from its root.
+
+Both analyses bound the work on a single order by counting answers
+on other orders. In a general graph, a joint count combines different
+rank distances and successor counts. Additional key comparisons let us
+compress auxiliary graphs while preserving every original precedence.
+In a forest, subtree sizes determine a fixed decomposition into chains.
+Moving whole subtrees across rank intervals bounds the cost of selecting
+from those chains at every batch size.
+\end{minipage}
+\end{center}
+\clearpage
+
+\section{Two bounds for online multiselection}\label{sec:intro}
+A sorted order answers every possible request. It also resolves every
+comparison within a batch, even when the requester will never see the
+result of any of them. Conversely, a selection algorithm that ignores the
+input graph can spend most of its time recovering information already
+present in the input. We ask how efficiently an algorithm can exploit both
+sources of savings, without knowing where the next batch will end.
+
+\step{Problem}
+Let $P$ be the reachability order of a directed acyclic graph (DAG) with
+$n\ge1$ vertices and $m$ edge records. Each vertex has a distinct label
+and a distinct opaque key. An edge $x\to y$ certifies that the key of $x$
+is smaller. The true order $\pi=(v_1,\ldots,v_n)$ is an unknown linear
+extension of $P$. A request gives a positive size at most the number of
+remaining labels. The algorithm must write the labels of that many
+smallest remaining keys, in any order, and remove them before reading
+the next size. We measure total time through exhaustion.
+
+For a composition $\bb=(b^{(1)},\ldots,b^{(q)})$ of $n$, put $u_0=0$ and
+$u_j=\sum_{h=1}^j b^{(h)}$. The \emph{batch table} of $\pi$ is
+\[
+ \operatorname{out}_{\bb}(\pi)=(B_1,\ldots,B_q),
+ \qquad B_j=\{v_{u_{j-1}+1},\ldots,v_{u_j}\}.
+\]
+Write $b_i=b^{(j)}$ when $u_{j-1}< i\le u_j$. Thus superscripts index
+requests and subscripts index ranks. The information parameter is
+\[
+ M(P,\bb)=\big|\{\operatorname{out}_{\bb}(\pi):\pi\text{ extends }P\}\big|,
+ \qquad L=\log M(P,\bb).
+\]
+We abbreviate the count to $M$. Logs are binary unless written $\ln$.
+Put $\lp x=\max\{0,\log x\}$ for $x>0$ and $\lp 0=0$.
+
+\step{Main results}
+Both algorithms include preprocessing and write one word per reported
+label. Neither has to compute $M$. The first permits arbitrary input DAGs.
+\begin{theorem}[Arbitrary comparison DAGs]\label{thm:main}
+There is a uniform randomized online algorithm on the comparison word RAM
+with the following guarantees. It always terminates with correct answers,
+uses $O(n+m)$ working words and $O(n)$ fair random bits, and takes
+$O(m+n\log(2n))$ time on every tape. For each graph with $m$ edge records
+and each compatible true order fixed before sampling, there is an event
+of probability at least $1-O(n^{-3})$ on which, simultaneously for every
+composition $\bb$ supplied online, its total time is
+\[
+                         O(n+m+\log M(P,\bb)).
+\]
+In particular, even if the requests depend on the tape, the expected time
+is $O(n+m+\E L)$.
+\end{theorem}
+The guarantee is asymptotic. The table size test alone forces a fallback
+to sorting for $n<2^{2^{27}}$ (Section~\ref{sec:micro}, p.~\pageref{cutoff}).
+
+For a rooted forest $T$ given by its parent--child edges, each parent
+has a smaller key than its children. Write $M(T,\bb)$ for the same count
+with $P$ the ancestor order. Here the randomness can be removed.
+
+\begin{theorem}[Rooted forests]\label{thm:forest}
+For every fixed $T$ and $\bb$, the optimal deterministic worst-case total
+time to report $\operatorname{out}_{\bb}(\pi)$ is $\Theta(n+\log M(T,\bb))$.
+The worst case ranges over all linear extensions of $T$. One algorithm
+attains the bound for every $T$ and $\bb$, including preprocessing, with
+$O(n)$ auxiliary words. It receives each size just before producing that
+batch.
+\end{theorem}
+
+Corollary~\ref{cor:mixed} permits each tree to choose its own orientation.
+Section~\ref{sec:ranks} applies both theorems to the task of reporting the
+label at each rank in a specified set.
+
+\step{Adaptive requests}
+For each run, freeze the realized sizes and count the tables for these
+sizes on the \emph{original} order. Other extensions need not induce
+the same requests. Fix the input records, their enumeration and the true order before sampling.
+\clearpage
+
+\step{Model}
+Each output is a one-word label or a one-word handle to its original record.
+Edge endpoints are directly addressable. We use words of $\Theta(\log(2+n+m))$
+bits with constant-time integer arithmetic, shifts, bit operations, array
+access and generation of one independent fair bit. Only comparisons of
+arbitrary keys reveal their order. All work is charged, including comparisons
+during preprocessing, table construction, randomness and output.
+The first scan assigns identifiers $1,\ldots,n$ and saves the labels. In a
+DAG we remove parallel records in $O(n+m)$ time by grouping edges by source
+and stamping a target array. In Theorem~\ref{thm:forest} the input consists
+of adjacency lists of the forest itself, with at most $n-1$ edges and no
+parallel records. Arithmetic on integers of magnitude $O(n)$ suffices there.
+
+\step{Lower bound}
+For fixed sizes, a deterministic comparison tree needs at least $M$ leaves.
+Some extension therefore needs at least $\ceil L$ comparisons, in addition
+to the $n$ label writes. Our general algorithm pays for a full edge scan.
+There is no universal $\Omega(m)$ lower bound on random-access inputs.
+For a single request of size $n$, listing the labels suffices.
+
+\step{Stopping early}
+If requests stop early, append the remaining suffix as one batch for the
+analysis. This bounds the work already performed by the cost of that
+completion. The lower bound above concerns full, fixed compositions.
+
+\subsection{What can be gained by counting batch tables?}\label{sec:model}
+At one extreme, full sorting from a DAG takes $O(n+m+\log e(P))$ time,
+where $e(P)$ counts its linear extensions
+\cite{haeupler,hoog}. At the other, inserting everything into a selectable
+heap \cite[Theorems 4.1 and 5.1 in the preprint]{selectable} gives
+$O(n+\log(n!/\prod_j b^{(j)}!))$ time without using the DAG. Indeed,
+extraction of $b$ among $r$ items costs $O(b(1+\log(r/b)))$, and
+$\sum_j b^{(j)}\log(n/b^{(j)})\le\log(n!/\prod_j b^{(j)}!)+n\log e$,
+where $e$ is Euler's number.
+
+Both logarithms can be large on the same sparse graph. Take $t$ antichains
+of size $t$, placing a single separator between successive antichains.
+All labels of the earlier antichain point to the separator, which points to
+all labels of the next antichain. Request each antichain as a batch and each
+separator separately. Here $n=t^2+t-1$, $m=2t(t-1)$ and $M=1$, whereas
+$e(P)=(t!)^t$ and the unconstrained table count is $n!/(t!)^t$. Both
+logarithms are $\Theta(n\log n)$. This example separates the parameters
+of the two bounds.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.18cm,y=.38cm,>=stealth,thick]
+\foreach \i in {0,1,2}{
+  \draw[teal!60,rounded corners=4pt,fill=teal!5] (2*\i-.32,-1.7) rectangle (2*\i+.32,1.7);
+  \foreach \j in {-1,0,1}{\fill[ink] (2*\i,\j) circle(2.2pt);}
+  \node[below,teal] at (2*\i,-1.8) {$3$};}
+\foreach \i in {1,3}{
+  \fill[teal] (\i,0) circle(2.4pt);
+  \foreach \j in {-1,0,1}{
+    \draw[ink,->,shorten <=3pt,shorten >=4pt] (\i-1,\j)--(\i,0);
+    \draw[ink,->,shorten <=3pt,shorten >=4pt] (\i,0)--(\i+1,\j);}
+  \node[below,teal] at (\i,-1.8) {$1$};}
+\end{tikzpicture}
+\caption{A unique batch table with $6^3=216$ compatible orders. Numbers below the
+graph are the successive request sizes.}\label{fig:layers}
+\end{figure}
+
+\step{The order of requests matters even on a tree}
+Start with a chain of $r$ vertices and attach $2r$ leaves to its last
+vertex. Request $r$ singleton batches followed by two batches of size $r$.
+The first set of leaves determines the second and hence the whole output.
+Thus $M=\binom{2r}{r}$ and the
+forest bound gives linear time. Move the first large batch to the front.
+It now contains the chain, and the singleton batches form an ordered
+sample of leaves. This gives $(2r)!/r!$ outputs, a factor of $r!$ more
+for the same forest and the same multiset of batch sizes.
+
+Sorting through the penultimate boundary in the original sequence
+would order $r$ leaves at a cost of $\Omega(r\log r)$ comparisons.
+Partitioning the forest into paths and ignoring all relations between
+paths also loses information. There are at least $2r$ paths, and any
+ordered choice of $r$ distinct heads could fill the singleton batches.
+
+\subsection{How the two algorithms use the same information}\label{sec:overview}
+Fix the true order for the analysis. A request for $b$ labels can share
+the cost of traversing the search structure. In a binary tournament, for
+example, the top $\lfloor\log b\rfloor$ levels have only $O(b)$ nodes in
+total. Once we have paid for those levels, a path of length $\log x$
+contributes at most $\lp(x/b)+O(1)$ more nodes. This is why both
+analyses compare a measure of uncertainty at a rank to the size of its
+batch. The choice of that measure depends on the input order.
+
+\step{Distances in a DAG}
+Let $p_i$ be the rank of the last strict predecessor of $v_i$, or zero
+if none exists. The gap $i-p_i$ measures how long $v_i$ could have been
+available before its removal. A successor close to $v_i$ can also help,
+by giving an upper bound on its position. Suppose we choose an integer radius
+$1\le d_i\le i-p_i$ and find at most $K_i$ strict successors in the half-open
+interval of ranks $[i,i+d_i)$. The key counting result,
+Theorem~\ref{thm:joint}, gives
+\[
+ \sum_i \lp\frac{d_i}{b_i(1+K_i)}
+       \ \le\ L+2n\log(1+L/n)+37n .
+\]
+Every rank can use its own radius and allowance. This freedom matters
+because different labels acquire useful bounds at different sampling
+levels. Applying a separate estimate at every level could spend $L$
+many times.
+
+The algorithm compares keys against successively sparser samples.
+Several vertices can share a representative and reuse its search.
+Projecting edges to the representatives can leave almost as many edges
+as before. Theorem~\ref{thm:compress} uses additional comparisons to put
+a linear bound on the number of edges in each auxiliary graph. Every
+original path still certifies a precedence, and every added constraint
+holds in the true order. We always measure $L$ on the original graph.
+To handle adaptive requests we assign randomness to potential intervals
+of true ranks in advance and bound the total cost of bad intervals
+before any requests are chosen.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=.44cm,>=stealth,font=\small,
+ old/.style={ink!65,->,line width=.45pt,shorten <=2.8pt,shorten >=3.1pt},
+ new/.style={teal,->,line width=.9pt,shorten <=3pt,shorten >=3.5pt}]
+ \foreach \i in {-1.5,-.5,.5,1.5}{
+    \foreach \j in {-1.5,-.5,.5,1.5}{\draw[old] (0,\i)--(2.7,\j);}
+    \fill[ink] (0,\i) circle (2.1pt);
+    \fill[ink] (2.7,\i) circle (2.1pt);}
+ \node[left] at (-.1,0) {$A$};
+ \node[right] at (2.8,0) {$B$};
+ \node[ink] at (5.17,0) {$\Longrightarrow$};
+ \foreach \i in {-1.5,-.5,.5}{
+   \draw[new] (6.85,\i)--(8.4,1.5);
+   \fill[ink] (6.85,\i) circle(2.1pt);}
+ \foreach \i in {-.5,.5,1.5}{
+   \draw[new] (10.15,-1.5)--(11.7,\i);
+   \fill[ink] (11.7,\i) circle(2.1pt);}
+ \draw[old,ink,line width=.85pt] (8.4,1.5)--(10.15,-1.5);
+ \fill[teal] (8.4,1.5) circle (2.7pt);
+ \fill[teal] (10.15,-1.5) circle (2.7pt);
+ \node[right,teal] at (8.55,1.5) {$\max A$};
+ \node[left,teal] at (10,-1.5) {$\min B$};
+\end{tikzpicture}
+\caption{Every key in $A$ precedes every key in $B$. Finding two extrema
+by comparisons replaces $|A||B|$ edges with $|A|+|B|-1$. Every original
+edge now has a directed path. The new edges within each side depend on
+the true order.}\label{fig:compress}
+\end{figure}
+
+\step{Subtree sizes in a forest}
+Let $s_i$ be the number of vertices in the subtree rooted at $v_i$.
+At any one dyadic scale, vertices of comparable subtree size form disjoint
+chains, with at most $O(n/s_i)$ competing heads. This suggests the charge
+\[
+                 D(\pi)=\sum_i\lp\frac{n}{s_i b_i}.
+\]
+Subtree sizes are known even before the first comparison. A fixed
+hierarchy of tournaments therefore suffices. To prove $D(\pi)=O(n+L)$
+we move entire subtrees between intervals, obtaining many different
+batch tables whenever several scales contribute heavily. This step
+uses the fact that incomparable roots have disjoint subtrees. In a DAG
+two incomparable vertices can share a descendant.
+
+\step{Reading the proofs}
+Sections~\ref{sec:plan}--\ref{sec:global} and Appendix~\ref{sec:compress}
+prove Theorem~\ref{thm:main}. The deterministic proof in
+Sections~\ref{sec:forest}--\ref{sec:entropy} can be read independently
+using the interval bound below. Section~\ref{sec:consequences} treats
+rank queries, the limits of the subtree estimate and mixed orientations.
+
+\subsection{Related work}\label{sec:related}
+\step{Partial order production}
+In Sch\"onhage's comparison-tree model~\cite[Section~2]{schonhage}, our
+initial order is $P$ and the target is the ordinal sum of antichains
+of sizes $b^{(1)},\ldots,b^{(q)}$. Cardinal et al.~\cite[Theorem~1 of the arXiv version]{cardinal}
+treat arbitrary patterns starting with unconstrained keys. Our target has
+$\prod_j b^{(j)}!$ extensions, giving the information bound
+$\mathcal I_0=\log(n!/\prod_j b^{(j)}!)$ in that case.
+For multiselection on unordered distinct keys with these rank gaps,
+Kaligosi, Mehlhorn, Munro and Sanders~\cite[Theorem~3 of the authors' version]{kmms}
+give a deterministic bound of $\mathcal I_0+o(\mathcal I_0)+O(n)$ comparisons.
+Stirling's formula gives $B=\mathcal I_0+O(n)$ for their gap bound $B$.
+
+\step{Prior comparisons}
+Full sorting~\cite{haeupler,hoog} suffices for bounded batch sizes since
+$e(P)\le M\prod_j b^{(j)}!$. For $m'\le m$ distinct edges, Rutschmann~\cite[Theorem~5 and
+\S4 of arXiv v2]{ubheap} preprocesses the DAG in $O(m')$ time without key
+comparisons, then obtains the full order in $O(\log e(P))$ time and
+comparisons, allowing reuse of a preprocessed path. We charge $O(n+m)$
+for input and deduplication and $\Theta(n)$ for writing all labels, even
+when $e(P)=2$. Our preprocessing may compare keys. Sorting within batches
+can cost $\Theta(n\log n)$ comparisons even when $M=1$ (Section~\ref{sec:model}).
+Haeupler et al.~\cite{haeupler} also sort prefixes. On forests with constant-time
+degree access, Berendsohn~\cite[Theorem~1]{berendsohn} selects rank $k$ in
+$O(k+\mathrm{OPT}(T,k))$ time, where $\mathrm{OPT}(T,k)$ is the optimal
+worst-case comparison count for that rank. This can be sublinear for
+small $k$. Section~1.2 of that work proposes studying constrained multiple
+selection, where several queries may share comparisons.
+
+\step{Online selection}
+Barbay et al.~\cite[Theorem~2 of the arXiv version]{online} answer
+select queries arriving in arbitrary order on an unsorted array in
+$\mathcal I_0+o(\mathcal I_0)+O(n)$ worst-case comparisons, with gaps
+defined by the sorted ranks. Here batch boundaries arrive in increasing
+order and each answer lists all labels in the batch.
+Barbay, Ochoa and Satti~\cite[Theorems~2 and~3]{barbay} exploit sorted
+runs for offline multiselection and online rank and select queries.
+Their bounds depend on blocks formed by pivots within runs. Treating
+forest paths as independent runs can discard ancestor relations between paths.
+
+\step{Heap selection}
+Frederickson~\cite{frederickson} gave an $O(k)$-time algorithm for finding
+the $k$th smallest item in a binary min-heap. We use the heap selection
+algorithm of Kaplan, Kozma, Zamir and Zwick~\cite[Theorem~3]{kkzz}
+and their sibling heap construction~\cite[\S3.2 of the preprint]{kkzz}.
+The selectable heaps of Sandlund and Zhang~\cite{selectable} give
+the bound in Section~\ref{sec:model} without using the graph. The sync
+heap of Berendsohn, Gorbachev and Kozma~\cite[Eq.~(1)]{sync} gives the
+same bound by revealing deletions at batch boundaries. Inserting only
+the current roots can miss a child in the same batch as its parent.
+Our use of age is related to working-set bounds for individual deletions
+\cite{ws}. Extracting a batch requires bounding a union of paths.
+
+\step{Counting}
+A table assigns each label $x$ a batch $W(x)\in[q]$ with
+$|W^{-1}(j)|=b^{(j)}$ and $x\prec_P y\Rightarrow W(x)\le W(y)$.
+Comparable labels can tie. For counting and sampling weak order
+extensions see De Loof, De Baets and De Meyer~\cite{deloof}.
+Taking successive prefix unions gives a chain of order ideals with given
+size increments, as in Lillo and Rosas~\cite[Theorem~5.7(a)]{lillo}.
+Indeed, such a chain determines the batches by set differences, and one
+can extend the order by sorting topologically inside each batch.
+We seek the table determined by the hidden keys. On selected subforests
+we use the forest hook-length formula~\cite[Theorem~1.1 and Proposition~3.2 of the arXiv version]{cpp}.
+
+\step{Graph compression}
+Independent sampling of neighboring clusters and the geometric estimate
+up to the first sample have a direct precedent in the undirected spanner
+algorithm of Baswana and Sen~\cite[\S4, Observation 4.1 and Lemma 4.1]{bs}.
+An undirected replacement path may run against the true key order.
+We use opposite orders on the two sides of a directed edge and recover
+connections from their merge histories.
+
+\subsection{A common interval bound}\label{sec:interval}
+For any interval $I$ of true ranks, keep its label set fixed. Intersect
+the given batches with its slots and omit empty pieces. Let $M_I$ count
+the local tables using the induced graph. Every path between two of its
+vertices stays inside, by increasing true rank. Local extensions on
+disjoint intervals can replace their intervals independently in the true
+order. Intersecting a resulting global answer with each fixed label set
+recovers all local answers. Thus
+\begin{equation}\label{eq:local}
+              \sum_{I\text{ in any disjoint family}}\log M_I\le L .
+\end{equation}
+The same argument applies recursively to disjoint subintervals within
+one interval. We will use it for buffers in the general algorithm and
+for rearrangements of subtrees in the deterministic proof.
+
+\section{The general algorithm and its buffers}\label{sec:plan}
+An early request for one label need not justify locating a distant key
+to within one rank. We first group requests into larger internal batches.
+This lets us work with a sparse sorted sample, even when the external
+requests are all singletons. Within a large batch the algorithm exploits
+two distinct kinds of proximity. A vertex may follow its last predecessor
+closely, or it may be close to a known upper bound on its key. The
+difficulty is to find useful bounds cheaply and to share the savings across
+requests.
+
+Write $H(x)$ for the least power of two at least $\log(4x)$ and
+$B(x)=H(x)^2$. We use the following interface, proved in
+Sections~\ref{sec:counts}--\ref{sec:cost} and Appendix~\ref{sec:compress}.
+Here and throughout, constants in complexity bounds are absolute.
+
+\begin{proposition}[Large batches]\label{prop:engine}
+On an instance of size $n\ge 2B(n)$ with $m$ edges, suppose every
+request has size at least $B(n)$. For a fixed input, enumeration and true order,
+preprocessing and online extraction use $O(n+m)$ words. Every tape gives
+correct answers in $O(m+n\log(2n))$ time. Except on an event of probability
+$O(n^{-8})$ determined before requests, all such request sequences take
+$O(n+m+L)$ time. Fix the input records and identifiers before sampling. Use mutually
+independent fair bit streams, two per label for geometric depths,
+independent also of a block of $1024n$ fair bits for compression.
+Supply the depths as integers, truncated at $\ceil{\log(2n)}$ or at
+the largest threshold used for the respective stream. We account for
+generating them globally in Section~\ref{sec:global}.
+\end{proposition}
+
+\step{Two levels of buffering}
+At the outer level and once more inside each of its buffers, use the
+following rule. At a given level, $n$ denotes the local size, $B=B(n)$.
+For $n<2B$ sort directly, since these sizes are absolutely bounded.
+Otherwise the large-batch algorithm owns the uncommitted suffix.
+A buffer consists of already committed labels still owed to the requester.
+
+\begin{procedure}{Serve a request for $b$ labels}
+\item Ask the current buffer for $\min(b,\text{its remaining size})$ labels
+if it exists. Pass them to the requester. If the residual demand $a$ is zero, return.
+\item Let $R$ be the uncommitted size. Set $\beta\gets\max(a,B)$.
+If $R-\beta<B$, set $\beta\gets R$.
+\item Extract and commit the next $\beta$ labels as a set.
+By linear selection split off the smallest $a$ and pass them to the requester.
+\item If $\beta>a$, make the other $\beta-a$ labels the new buffer,
+with the induced input graph. Use the same rule one level down, and
+use a precomputed strategy at the second buffer depth.
+\end{procedure}
+
+On an empty buffer interpret step 1 as leaving $a=b$.
+The uncommitted remainder is zero or at least $B$. A new buffer has
+size less than $2B$ and consists of a continuous interval of true ranks.
+It is exhausted before another is made at that level. For instance,
+with threshold $B$, starting with at least $4B$ uncommitted labels,
+demands $1,B+1$ first leave $B-1$ labels in a buffer. The next request
+drains it and needs only two labels from the next internal batch.
+Ordinary linear selection here and below can use groups of five
+\cite{bfprt}. Partition around the median of their medians, then recurse
+on at most $7n/10+O(1)$ keys, giving linear cost including the
+$\ceil{n/5}$-key recursive call.
+
+Let $L_{\rm large}$ be the log table count for the internal batch sizes
+on this same graph. Each request intersects at most two internal batches.
+Tagging each output label by one bit giving the part of its request
+recovers the internal table from the requested table, so
+\begin{equation}\label{eq:split}
+                        L_{\rm large}\le L+n .
+\end{equation}
+This is a counting argument on fixed cuts. The tags can vary across extensions.
+
+\step{Using the interval bound}
+At either buffer depth, the actual local requests are just intersections
+of the external batches with a fixed interval of ranks, once the true
+order and request sizes have been fixed. Hence~\eqref{eq:local} applies. Filtering adjacency lists is charged to the
+parent. Mark the buffer members, give them local indices, and scan their
+full outgoing lists, retaining internal edges. Disjointness pays for the
+scans even when many edges leave the intervals.
+
+\step{Where the information bound enters}
+For intuition, suppose the label of rank $i$ lies in a batch of size $b_i$.
+The static heap will expose it only after its last known predecessor,
+of rank $p_i$, has been taken. Suppose further that we could find its
+first known successor, of rank $R_i$ (or $n+1$ if absent). Choosing the
+cheaper of the two directions would suggest the charge
+\[
+                 \lp\frac{\min(i-p_i,R_i-i)}{b_i}.
+\]
+We prove that the sum of these charges is $O(n+L)$. The algorithm
+knows none of the ranks. It instead uses the number of samples already
+taken as a clock and compares a new root with a sample halfway to
+an upper bound. A looser bound might pass several successors. Our
+counting theorem allows a different number $K_i$ of passed successors
+for every label, with a loss of at most $\log(1+K_i)$ in its charge.
+This is useful where the charge is large enough to absorb the loss.
+At the other labels the algorithm needs a finer estimate. It shares
+the work of refining estimates by giving labels common representatives.
+
+\step{Road map}
+Section~\ref{sec:counts} relates local rank distances to the original answer
+count. Section~\ref{sec:clock} turns upper bounds on newly exposed keys into
+an extraction algorithm. Sections~\ref{sec:sample} and~\ref{sec:query}
+construct and query a forest of representatives to supply those bounds.
+Section~\ref{sec:cost} sums all search and extraction costs. Section~\ref{sec:micro}
+builds the small strategies uniformly. Section~\ref{sec:global} fixes the
+random input across all possible buffers. Appendix~\ref{sec:compress}
+proves the graph compression result used in the construction.
+
+\section{Counting with the original order}\label{sec:counts}
+Throughout this section fix an extension and any batch sizes. Identify a
+label with its rank in this extension. Write $i\prec j$ for strict precedence
+in $P$, and $i<j$ for rank order. Put
+\[
+ b_i=\text{size of the whole batch containing slot }i,\qquad
+ p_i=\max(\{j:j\prec i\}\cup\{0\}).
+\]
+We need three estimates. A weak tail controls the cost of finding a
+distance scale. A joint bound pays for logarithmic charges when both
+sides of a label are sparse in comparable labels. A one-sided estimate
+counts queries that terminate before we learn such a distance.
+
+\subsection{Repairing permutations and two weak tails}
+Within an interval, repeatedly swap a comparable inverted pair of maximum
+slot distance, breaking ties deterministically. Each swap reduces the
+ordinary inversion count relative to the reference order. It ends at
+a local extension.
+
+\begin{lemma}[Repair]\label{lem:repair}
+The successive occupants of each slot form a monotone chain in $P$.
+If the slot changes, its final occupant lies in the closed order interval
+of an initially inverted comparable pair with the initial occupant as one
+endpoint.
+\end{lemma}
+\begin{proof}
+Suppose the swap at positions $p<q$ replaces $x$ by $y\prec x$ at $p$.
+Immediately after it there is no strict successor of $y$ before $p$,
+since otherwise a longer inversion was available. Until slot $p$ changes,
+its prefix can change only by replacing labels by predecessors. Thus its
+next change must again be a decrease. The symmetric statement holds at
+$q$. If the last decrease at $p$ receives $z$ from a later slot, that
+later slot increases and hence started at some $w\preceq z$. With $x_0$
+the initial label at $p$, this gives $w\preceq z\prec x_0$ and the
+initial inversion $(x_0,w)$. Increases are symmetric.
+\end{proof}
+
+\step{A rightward transfer}
+Suppose we can move $a$ designated sources within an interval into $a$
+fixed target slots strictly to the right of all the sources, in arbitrary
+bijection, filling other slots in reference order. Suppose each source
+has at most $K$ strict successors in the interval. Before repair only a
+source can be the smaller endpoint of an inversion, since other labels
+keep their order and can only advance. Across all bijections there are at
+most $Ka$ possible inverted pairs, each with at most $K+1$ elements in
+its closed order interval. By Lemma~\ref{lem:repair} the relation between
+initial and final labels of target slots has size at most
+$a C_K$, where $C_K=1+2K(K+1)$, including unchanged labels.
+For a fixed final table, at most $\prod_{j\text{ target}} b_j$ lists of
+final target occupants are possible. In each list those occupants are
+distinct. The sum of their numbers of possible initial occupants is at
+most $a C_K$, so the product is at most $C_K^a$. Reading the initial
+occupants recovers the bijection. Consequently
+\begin{equation}\label{eq:right}
+                 M_I\ge a!\bigg/\Big(C_K^a\prod_{j\text{ target}}b_j\Big).
+\end{equation}
+
+\begin{lemma}[Weak tails]\label{lem:tail}
+Let $r_i(K)$ be the distance from $i$ to its $(K+1)$st strict successor
+in reference order, or to $n+1$ if fewer exist. Thus $r_i(0)=R_i-i$
+in the notation of Section~\ref{sec:plan}. For every integer $K\ge0$ and every real
+$u\ge u_K=24+4\log C_K$,
+\begin{equation}\label{eq:tail}
+ \#\{i:\lp(r_i(K)/b_i)\ge u\}\le 32L/u+2n\,2^{-u/2}.
+\end{equation}
+The same bound applies to $q_i^-=\lp((i-p_i)/b_i)$ for $u\ge24$.
+\end{lemma}
+\begin{proof}
+Set $D=2^{u/2}$ and mark the ranks counted. Repeatedly choose the largest
+$k$ such that at least $k/4$ of the first $k$ remaining marks satisfy
+$Db_i\ge k$. A single mark qualifies. Each witness satisfies
+$r_i(K)\ge Dk$. Take the interval from the first remaining mark through
+the $2k$th, going to the end if there are too few, and remove its marks.
+Intervals of length at least $Dk$ account for at most $2n/D$ marks in
+total. This includes the case of too few marks by the witness distance.
+
+Otherwise fix $a=\ceil{k/4}$ witnesses in the first $k$. Fewer than
+$k/2$ among the first $2k$ have $Db_i\ge2k$, by maximality. Thus the
+second $k$ provide $a$ targets with $b_j<2k/D$. The witnesses have at
+most $K$ successors each in this short interval. By~\eqref{eq:right},
+\[
+ \log M_I\ge a\log(D/(8eC_K))\ge ku/16 .
+\]
+This pays $u/32$ per removed mark by~\eqref{eq:local}. Reverse the
+extension, the partial order and the batch list, and take $K=0$ for
+the predecessor assertion.
+\end{proof}
+
+\subsection{One logarithmic budget across different scales}
+For each label we may choose its own distance and successor allowance.
+This freedom will let us charge a label at the first level where the
+allowance is small relative to the cost.
+\begin{theorem}[Joint count]\label{thm:joint}
+Take any $A\subseteq\{1,\ldots,n\}$. For each $i\in A$ choose integers
+$d_i,K_i$ satisfying
+\[
+ 1\le d_i\le i-p_i,\qquad
+ \#\{j:i\prec j,\ j<i+d_i\}\le K_i.
+\]
+The radii may extend past the right end of the order. Then
+\begin{equation}\label{eq:joint}
+ \boxed{\quad
+ S:=\sum_{i\in A}\lp\frac{d_i}{b_i(1+K_i)}
+ \ \le\ L+2n\log(1+L/n)+37n .
+ \quad}
+\end{equation}
+\end{theorem}
+Since $\log(1+t)\le t\log e$ for $t\ge0$, we have $S\le4L+37n$.
+The coefficient of $L$ in \eqref{eq:joint} is sharp as $L/n\to\infty$. For an antichain with singleton batches,
+take all ranks, $d_i=i$ and $K_i=0$. Then $S=L=\log(n!)$.
+
+In contrast, a linear additive loss can be necessary when $L=\Theta(n)$.
+Let $i\prec j$ exactly when $j-i\ge2$, and use singleton batches in
+the identity order. An extension starts with $1$ or with $2,1$, leaving
+a smaller instance of the same form. The counts therefore have initial
+values $1,1$ and satisfy the Fibonacci recurrence. Thus
+$L=n\log((1+\sqrt5)/2)+O(1)$. The interior ranks $2,\ldots,n-1$ admit
+$d_i=2$ and $K_i=0$, giving $S=n-2$ and $S-L=\Theta(n)$.
+
+\begin{proof}
+Write $q_i=\lp(d_i/b_i)$ and $h_i=\log(1+K_i)$. Mark exactly the ranks with $q_i>h_i$ in $A$, forming a set $T$.
+Pad the rank axis on the right to the least power of two $N\ge n$.
+Repeated bisection gives dyadic intervals, called cells. Lengths include
+padding, but all operations use real slots. Assign each mark $i$ to its cell
+$J_i$ of length $s_i=2^{\floor{\log d_i}}$. The rank gap inside $J_i$
+is less than $d_i$. Thus $i$ is minimal in $J_i$, and at most $2^{h_i}$
+labels $y$ there satisfy $i\preceq y$, including $i$.
+
+Group the marks by $(J_i,\floor{h_i})$. For each group $G$ with common
+pair $(J,v_G)$ and size $m_G$, let $\delta_G=\log(\card J/m_G)$. We first prove
+\begin{equation}\label{eq:count}
+ S\le L+E+(2+\log e)n,\qquad
+ E=\sum_G m_G\delta_G .
+\end{equation}
+
+\step{Construction}
+Start with the reference extension. Process groups by increasing cell
+length, breaking ties in a fixed order. In each group visit its original
+slots $j$ from right to left as targets. Choose any original slot of this
+group at or to the left of $j$, and read its \emph{current} label $x$.
+Among labels $y$ in $J$ currently at or to the left of $j$ with $x\preceq y$,
+take the one of largest reference rank. Swap its slot $p$ with $j$, allowing
+$p=j$. Record the pair $(j,p)$.
+
+All swaps preserve the order constraints. Indeed, the current cell still
+contains its original labels, since earlier swaps lie inside it or outside it.
+Inductively, slots of groups yet to start are untouched, and unvisited
+slots of the current group hold labels of that group. Thus $x$ is eligible.
+If a swap first touched a later group's label $z$, it would select $y=z$.
+The current cell would lie in $J_z$ by nesting, so $x\prec z$
+would contradict minimality of $z$. Any unvisited group slot used as $p$ receives the
+current group label from $j$, maintaining the induction. That label can
+move left by minimality. If $y$ moved right past a strict successor,
+that successor would be an eligible label of larger rank by transitivity.
+
+\step{Decoding}
+The final labels at $T$ determine the whole swap record. This holds for
+any fixed order of distinct targets with $p\le j$. Induct on their number,
+starting with the empty record. Take the numerically largest target $j$.
+Write the permutation from slots to final labels
+as $\pi=U\circ(j\,p)\circ V$, where $U,V$ are the products before and after this swap. Both fix $j$ as every other target is
+smaller. Thus $\pi(j)=U(p)$. Omitting this swap yields
+\[
+  (U\circ V)(t)=
+  \begin{cases}
+    \pi(j)&\text{if }\pi(t)=j,\\
+    \pi(t)&\text{otherwise}
+  \end{cases}
+  \qquad(t\in T\setminus\{j\}).
+\]
+These entries suffice by induction to recover all the other swaps, hence
+$U$ and $p=U^{-1}(\pi(j))$. As each table allows at most $b_j$ labels
+at slot $j$, the number $R$ of records satisfies
+$\log R\le L+\sum_{j\in T}\log b_j$.
+
+\step{Multiplicity}
+Fix the history entering a group of size $m$. Source slots admit
+$m,m-1,\ldots,1$ choices, giving $m!$ sequences. For a fixed swap record the selected $y$'s are determined
+and distinct, since future swaps in this group stay left of each visited target.
+Put $D_y=\#\{x\in G:x\preceq y\}$. A label determines its current slot,
+so the number of choices yielding that record is at most
+\[
+ \prod_{y\text{ selected}}D_y
+ \le\left(\frac{\sum_{y\in J}D_y}{m}\right)^m
+ \le 2^{m(v_G+1)} .
+\]
+Each prefix has at least $m!\,2^{-m(v_G+1)}$ continuations.
+Multiplying and using $m!\ge(m/e)^m$ gives
+\[
+ \log R\ge \sum_G m_G(\log m_G-v_G-1-\log e).
+\]
+For $i\in G$, $\log d_i<1+\log m_G+\delta_G$ and $h_i\ge v_G$.
+Substituting in this inequality and using the upper bound on $\log R$
+gives \eqref{eq:count}.
+
+\step{Moving marks between scales}
+Fix a cell $I$ and an integer $k\ge1$. Suppose $I$ contains $a\ge1$
+source marks $x$ with $J_x\supseteq I$ and $h_x\le k/4$, and $a$ target
+marks $j$ with $s_j\le 2^{-k}\card I$. Then
+\begin{equation}\label{eq:transfer}
+ \log M_I\ge a\left(\frac{3k}{4}-\log\frac{2e\card I}{a}\right).
+\end{equation}
+Assign the sources bijectively to the targets and fill all other slots
+in reference order. Repeatedly swap an inverted comparable
+pair of maximum slot distance, breaking ties deterministically. Each swap
+decreases the ordinary inversion count, so this ends in a local extension.
+
+Since $I\subseteq J_x$, each target initially holds a minimal element $x$
+of $I$. By Lemma~\ref{lem:repair} its occupant can only increase,
+since any first decrease would require a predecessor in $I$.
+Its final label
+$y\succeq x$ has at most $2^{h_x}$ possibilities.
+
+Given a local table, record this $y$ for each source and the final label
+for each target. Matching the two lists by their distinct labels recovers
+the assignment. Since $b_j<d_j<2^{1-k}\card I$, we have
+$a!\le M_I\,2^{ak/4}(2^{1-k}\card I)^a$. This gives \eqref{eq:transfer}.
+
+\step{Summing the density losses}
+
+Let $G_i$ be the group of mark $i$ and put $Z=1+L/n$. For any
+$0<\eps\le1/8$ we will show
+\begin{equation}\label{eq:density}
+ \#\{i\in T:\delta_{G_i}>2\log(33Z)+5\log(1/\eps)\}
+ \le 9\eps n .
+\end{equation}
+The groups in this estimate stay fixed. We choose a fresh family of
+intervals for each value of $\eps$.
+
+\step{Stopping cells}
+Take $k=\ceil{32Z/\eps^2}$. Temporarily discard the marks with $q_i>k/4$.
+By the predecessor case of Lemma~\ref{lem:tail} we discard at most
+\[
+ 128L/k+2n\,2^{-k/8}\le 5\eps^2n
+\]
+marks, since $k/8\ge4/\eps^2$. All remaining marks have $h_i<q_i\le k/4$.
+Starting at the root, stop on each branch at the first cell $I$ for which
+\[
+ \#\{i\in I:i\text{ remains and } J_i\supseteq I\}\ge\eps\card I .
+\]
+These cells are disjoint and cover the remaining marks, because a singleton
+containing such a mark qualifies. In any stopping cell $I$, fewer than
+$2\eps\card I$ remaining marks have $J_i$ strictly containing $I$.
+Otherwise the parent would have qualified. The root has no such marks.
+Set these positions aside, at a total cost of at most $2\eps N$ exceptions.
+
+\step{Very small cells}
+Call a remaining mark $j$ in $I$ deep if $s_j\le 2^{-k}\card I$.
+If $I$ has at least $\eps\card I$ deep marks, apply \eqref{eq:transfer}
+with $a=\ceil{\eps\card I}$. The sources are those certified by the
+stopping rule, including any just set aside, and the targets are deep.
+The two sets are disjoint. Since $k/4\ge\log(2e/\eps)$, this yields
+\[
+ \log M_I\ge \eps k\card I/2 .
+\]
+By \eqref{eq:local} these stopping cells have total length at most
+$2L/(\eps k)\le\eps n/16$. Set aside all their marks.
+In the other stopping cells, set aside just the deep marks at this step.
+There are at most $\eps N$ of them.
+
+\step{Sparse groups}
+Every mark still under consideration is assigned to a cell at depth
+$0,\ldots,k-1$ below its stopping cell, counting the cell itself at
+depth zero. The sum of the lengths of these candidate cells is at most
+$kN$. Each has at most $k$ relevant values of $\floor{h_i}$.
+Groups with original density $m_G/\card J<\eps/k^2$ thus contribute at
+most $(\eps/k^2)k\cdot kN=\eps N$ further exceptions.
+
+Since $N<2n$ and $\eps\le1/8$, the number of exceptions is at most
+\[
+ 5\eps^2n+2\eps N+\eps n/16+\eps N+\eps N\le9\eps n.
+\]
+Every other mark satisfies $\delta_{G_i}\le\log(k^2/\eps)$.
+Using $k\le33Z/\eps^2$ proves \eqref{eq:density}.
+
+\step{Integration}
+Take $\eps=2^{-3-u/5}$ in \eqref{eq:density} for $u\ge0$.
+Integrating the number of marks above each threshold now gives
+\[
+ E=\sum_{i\in T}\delta_{G_i}
+ \le n\bigl(2\log(33Z)+15\bigr)
+    +\frac{9n}{8}\int_0^\infty 2^{-u/5}\,du
+ = n\left(2\log(33Z)+15+\frac{45}{8\ln 2}\right).
+\]
+Combining with \eqref{eq:count} proves \eqref{eq:joint}, since
+$2\log 33+15+45/(8\ln 2)+2+\log e<37$.\end{proof}
+
+\subsection{Sparse marks with no restriction on predecessors}
+A query can stop at a distant representative even if a predecessor is
+nearby. To bound the number of such stops, we need a one-sided variant.
+Use the same padded dyadic grid as above.
+
+\begin{lemma}[Sparse cells]\label{lem:sparse}
+For an integer $K\ge0$, give each marked rank $i$ a length $b_i\le d_i\le n$ such that
+$[i,i+d_i)$ contains at most $K$ strict successors of $i$. Assign the
+mark to its cell of size $s_i=2^{\floor{\log d_i}}$. Suppose each cell $J$
+is assigned at most $\rho |J|$ marks. For $0<\eps\le1/8$, put
+$A=\ceil{1/\eps}$ and $F=A^2$. If an integer $k$ satisfies
+\[
+ k\ge\max\{A/\eps^2,2\log(2e C_K/\eps)\},\qquad
+ \rho\big(k+2\ceil{\log F}+4F+5\big)\le\eps,
+\]
+then the number of marks is $O(\eps(n+L))$.
+\end{lemma}
+\begin{proof}
+Stop top down at the first cell $I$ on each branch with at least
+$\eps|I|$ marks in $I$ satisfying $s_i\ge F|I|$. The stopping cells are
+disjoint and the root cannot stop. Marks outside them have $s_i<F$,
+so there are at most $\rho N\ceil{\log F}$ of them, where $N<2n$ is
+the padded length.
+
+In each stopping cell $J$, set aside all marks with
+$s_i\ge 2^{-k}|J|/F$. Fewer than $2\eps|J|$ have $s_i\ge2F|J|$ by
+failure of the parent to stop. For sizes below $|J|$ in the set-aside range,
+each of at most $k+\ceil{\log F}$ levels contributes at most $\rho|J|$.
+For sizes in $[|J|,2F|J|)$ the assigned cells are $J$ or its ancestors
+of total length at most $4F|J|$. Thus all exceptions cost $O(\eps n)$.
+Call marks still to be counted ordinary.
+
+To each stopping cell $I$ append a right interval $R_I$ of length $A|I|$,
+allowing padding past $N$, and write $W_I=I\cup R_I$.
+We count ordinary marks in the stopping cells in three cases.
+\begin{enumerate}
+\item If $R_I$ meets a stopping cell $J$ of size greater than $F|I|$,
+then $I$ lies within $(A+1)|J|/F$ positions to the left of $J$.
+By disjointness the total length of these $I$ is $O(\eps n)$.
+\item If $R_I$ has fewer than $\eps |I|$ ordinary marks, then $W_I$
+has at most $(1+\eps)|I|$ of them. From these windows take a minimal
+subfamily preserving their union. No point belongs to three of the chosen
+windows, since one of three intersecting there would be covered by the
+other two. All lie in $[1,2N]$ since $F|I|\le N$. Their total length
+is at most $4N$, so they cover $O(n/A)$ ordinary marks.
+\item Otherwise take $a=\ceil{\eps|I|}$ sources from the marks certifying
+the stop, and $a$ ordinary targets in $R_I$. A target $j$ belongs to a
+stopping cell $J$ with $|J|\le F|I|$, hence
+$b_j\le d_j<2s_j<2^{1-k}|I|$. Every source $i$ has
+$d_i\ge F|I|\ge(A+1)|I|$, so at most $K$ successors in $W_I$.
+Using only real slots, \eqref{eq:right} gives
+\[
+ \log M_{W_I}\ge a\big(k-\log(2e C_K/\eps)\big)
+                 \ge \eps k|I|/2.
+\]
+Take disjoint windows greedily by nonincreasing length. Every rejected
+window lies in a chosen window extended on both sides by the length of that chosen window. The underlying $I$ are disjoint. Their total length in this
+case is at most $3(A+1)$ times the sum of $|I|$ for chosen windows,
+hence $O(AL/(\eps k))=O(\eps L)$ by~\eqref{eq:local}.\qedhere
+\end{enumerate}
+\end{proof}
+
+\section{Extracting batches with a sorted sample}\label{sec:clock}
+We now work inside Proposition~\ref{prop:engine}. Thus $n,m,P,\bb,L$
+are local to that proposition, $H=H(n)$, $B=H^2$ and $b_i\ge B$.
+We explain how to exploit a strict upper bound for a key once, at the time
+it becomes exposed. Section~\ref{sec:query} will supply the bound.
+
+\step{Static heap}
+For each vertex keep its largest-key in-neighbor if any, by scanning all
+edges. This neighbor has rank $p_i$ since each path ends with such an
+incoming edge and its tail is at least as late as the start of the path.
+The retained edges form a forest. A related choice of in-neighbor serves
+as an insertion finger in DAG sorting~\cite[Algorithm 1]{hoog}.
+Heapify each sibling set into a binary min-heap, including all roots as
+one set. Keep sibling-heap edges and connect every vertex to the root of
+the heap of its own children when nonempty. This gives a single ternary
+min-heap $T$ in $O(n+m)$ time. Bottom-up heapification on $r$ vertices
+costs $O(r)$ since at most $r/2^h$ vertices can descend $h$ levels.
+Each static parent has rank at least $p_i$, being the retained neighbor
+or a sibling following it, with parent rank zero at the root.
+
+At each batch boundary the remaining vertices are intact subtrees of $T$.
+Their roots are \emph{active}. Initially activate the single root. Commit a
+batch by marking all its labels taken, removing the selected active roots,
+and activating all unmarked static children of selected vertices, in that
+order. A vertex is activated at most once. Some are taken with their
+parent without ever being activated. For an activated $v_i$, write $t_i$
+for the number committed at activation, $a_i=i-t_i$ and $o_i$ for the
+one-based offset of $i$ in its own batch. Then
+\begin{equation}\label{eq:age}
+                     o_i\le a_i\le i-p_i .
+\end{equation}
+
+\step{Sample clock}
+Use a sorted array $S[1],\ldots,S[z]$ of sample labels, followed by
+$S[z+1]=\infty$ of rank $n+1$. The clock $c$ counts committed samples,
+which are exactly the first $c$ entries. At activation, obtain an index
+$u_i$ with $S[u_i]>v_i$ and denote its true rank by $U_i$. Write $c_i$
+for the current clock. The activated root gets a permanent choice of side.
+
+\begin{procedure}{Activate $v_i$ at clock $c=c_i$}
+\item Obtain $u_i$ and put $D=u_i-c$.
+\item If $D<256H$ or $v_i\le S[c+\floor{D/2}]$ (test in order),
+append the root to the left tournament.
+\item Otherwise put $j=\floor{\log D}$, $w=2^{j-3}$, $h=\floor{c/w}$.
+Append the root with index $u_i$ to the open right group $(j,h)$.
+\end{procedure}
+For the left side put $\delta_i=a_i$, and for the right side put
+$\delta_i=U_i-i$. Both are analysis quantities.
+\begin{proposition}[Clock cost]\label{prop:clock}
+For any sample and any such strict upper bounds, the extraction algorithm
+below is correct. Excluding the cost of supplying the bounds and constructing
+the sample, its space is $O(n+m)$ words and its total time is
+\begin{equation}\label{eq:clock}
+ O\left(n+m+(z+1)\log(2n)+
+              \sum_{i\text{ activated}}\lp(\delta_i/b_i)\right).
+\end{equation}
+\end{proposition}
+
+\subsection{A heap view for a whole batch}
+Each occupied slot leads to the intact static subtree of its active root.
+Empty slots have key infinity. Each tournament node stores the minimum
+of its child views. In particular, the tournament connecting right groups
+and the root joining the two sides propagate the auxiliary deadline keys
+of open groups, even when these precede every member key. All node
+degrees are bounded by an absolute constant. Replace any excess children
+beyond two by binary connectors duplicating the parent's key, a constant
+number per node. Break ties first by smaller depth and then by a distinct
+node identifier. Depth can be passed down when accessing children. This
+makes a strict binary min-heap including at infinite keys. Real labels
+occur exactly once as real nodes.
+
+We use the linear-time binary heap selection theorem
+\cite{frederickson,kkzz}, specifically the child-access formulation of
+Kaplan et al.~\cite[Theorem 3, Theorem 3.3 of the preprint]{kkzz}.
+We need the set of the $k$ smallest nodes of a finite read-only tree,
+given its root and constant-time access to children. Each call must take
+$O(k)$ time and auxiliary words, independently of previous calls.
+Section~\ref{sec:primitive} gives the finite-tree proof used for both
+algorithms. It applies to this view because the tie rule gives strict
+heap order and the view is static throughout a call. Even a selector
+returning just the $k$th node would suffice. Start at the root, prune at
+keys larger than this threshold in the strict order and visit the children
+of the $k$ accepted nodes. This costs at most $1+2k$ visits.
+Maintain the number of view nodes by adding and subtracting the constant
+number of nodes per structural edit. Cap $k$ at this number.
+
+\begin{procedure}{Extract and commit a large batch of size $b$}
+\item Set $k\gets b$. Select the first $k$ heap nodes. While these contain
+fewer than $b$ real nodes, double $k$, capped at the view size, and repeat.
+\item Keep the smallest $b$ returned real labels by linear selection. Mark
+all of them, and advance $c$ by their number of sample labels.
+\item Clear selected left slots and delete hits in closed right groups.
+Repair those tournaments. Close the groups whose deadlines were crossed,
+discarding selected members.
+\item For every selected vertex, activate each of its unmarked children
+in $T$. Rebuild the connectors over right groups and refresh the common
+root. Return the selected labels.
+\end{procedure}
+The first successful call contains the desired set, which is ancestor
+closed among remaining static vertices. Thus the next active roots restore
+the invariant. Slot pointers identify just the selected vertices that were
+active. The sum of query sizes is at most four times the rank of the $b$th
+real node in the view. Within left blocks, their spine and closed right lists, each earlier
+tournament node has a selected active root witnessing its key. Count
+these nodes on the union of paths from hit slots. The tournament over
+right groups can precede the boundary on a deadline key alone, without
+any hit in that group. Count this entire tournament and the common root
+separately at $O(H)=O(b)$ per batch. Charge open chains at closure as
+shown below. Binary connectors cost a constant factor plus $O(b)$ for
+the selected real vertices.
+
+\subsection{Left slots in order of insertion}
+Keep even vacated slots. Partition the slots, newest first, into blocks
+of sizes $2^\ell$, in increasing levels $\ell$, with one or two blocks at
+every level from zero to the highest present. Each block is a perfect
+binary tournament. A spine connects the blocks in order, one node per block,
+with its block and the remaining spine as children. Insert a singleton at
+the front. Whenever a level has three blocks keep the newest and join the
+older two by one tournament node at the front of the next level. Rebuild
+only the affected spine prefix and maintain parent pointers. Every carry
+decreases the block count, so construction time and space are linear.
+To clear hit slots, mark upward until an old mark or the root, then recompute
+the union in postorder, clearing marks.
+
+Put $d=\floor{\log b}$. Blocks through level $d$ cost $O(b)$ in total.
+For $\ell>d$ the nodes strictly above depth $2d-\ell$ in their block
+tournaments cost at most $2\sum_{\ell>d}2^{2d-\ell}=O(b)$ overall.
+Each remaining hit path costs at most $2(\ell-d)+1$ nodes. The spine prefix
+to the last hit costs $O(1+d)$ plus twice the sum of $\ell-d$ over hits
+above level $d$. The union therefore costs
+\[
+           O\left(b+\sum_{i\text{ left hit}}\lp(2^{\ell_i}/b)\right).
+\]
+Every slot at level $\ell$ has at least $2^\ell-1$ newer slots. Except
+for the initial root, let the batch that exposed $v_i$ have length $b'$,
+ending at $t_i$. Each vertex from that batch's start through rank $i-1$
+could have exposed at most three children. Hence
+$2^{\ell_i}\le3(a_i+b')$. Beyond $\lp(a_i/b_i)$ this costs at most
+$\log 6+\lp(b'/a_i)$. For a fixed exposing batch the positive integers
+$a_i$ are distinct, so the latter terms sum to at most
+$\sum_{h=1}^{b'}\log(b'/h)\le b'\log e$. The initial root is taken in the first batch at constant cost.
+
+\subsection{Right groups and their deadlines}
+For a right activation the parameters from the procedure satisfy
+\begin{equation}\label{eq:window}
+ hw\le c_i<(h+1)w,\qquad (h+8)w\le u_i<(h+17)w,\qquad
+ S[(h+1)w]<v_i<S[u_i].
+\end{equation}
+Indeed $8w\le D<16w$ and the midpoint is at least $4w$ clock ticks
+away. In particular the deadline $(h+1)w$ is a real sample index.
+
+Until the clock reaches its deadline, a group accepts insertions.
+Represent it by a chain of auxiliary nodes keyed by the deadline sample,
+one per member, with one child leading to the member's static subtree
+and the other continuing the chain. Append in constant time. No member
+can be taken before the batch crossing the deadline. If even one such
+auxiliary node precedes the $b$th real node, the deadline sample is
+taken in this batch. Thus we charge the whole chain once at closure,
+even if no member is taken.
+
+After advancing the clock, close each open group whose deadline was
+reached or passed. Scan its chain, discard selected members, and arrange
+survivors in a deletable list sorted by $u_i$, with fixed ties. Counting
+sort takes $O(w+\text{group size})$ time by~\eqref{eq:window}. No further
+insertion into this group is possible. For fixed $j$ there are at most
+$1+z/w$ groups ever created and $w\le(z+1)/8$ whenever used. Summing
+over $j$ costs $O(n+(z+1)\log(2n))$, with linear space using reusable
+buckets.
+
+\step{Connecting the groups}
+As long as a member survives, $hw\le c<(h+17)w$ by~\eqref{eq:window},
+since $S[u_i]$ has not been taken. Thus for each $j$ there are at most
+17 live groups, addressable by $h\bmod 17$. Remove empty groups and
+close old ones before new activations, including after a large clock jump.
+The lower bound on batch size simplifies the implementation. Scan the
+$O(H)$ slots after every batch to check deadlines, and rebuild the entire
+tournament connecting them after all activations. Its nodes and the common
+root also cost only $O(H)=O(b)$ in the selection rank bound. This covers
+initial construction with another $O(H)$ operations.
+
+\subsection{Closed lists and the shared batch size}
+A closed list only loses leaves. A leaf points to its member's subtree.
+Build a leaf-oriented 2--3 tree in list order, with equal leaf depths,
+by pairing consecutive nodes bottom up and using a last triple for an
+odd count greater than one. Keep its ordinary parent pointers and the
+height of each node measured from the leaves. For the tournament view
+reverse the edges \emph{between internal nodes} on the leftmost path,
+called the spine. Its lowest internal node becomes the view root.
+All other edges retain their direction. Each internal node stores
+the minimum below it in the view. Singletons need just a leaf. Empty
+lists disappear. Construction is linear.
+
+\step{Joint path bound}
+At the start of a batch with first rank $s$, conceptually merge all
+remaining closed lists by $u_i$, respecting each list's tie order.
+For a hit $v_i$ let $k_i$ be its one-based position in this merge.
+Every root through it has key strictly below $S[u_i]$, giving
+\[
+                       k_i\le U_i-s\le \delta_i+b .
+\]
+This merge is only for analysis. For each original height $d\ge1$ take
+the first $\floor{b2^{d/2}}$ positions of the merge, or all if fewer. They
+form prefixes of lengths $z_l$ in the lists, with $\sum_l z_l\le b2^{d/2}$.
+In one list, the height-$d$ off-spine subtrees touched by such a prefix
+number at most $z_l/2^d$. Indeed before the last touched one lies the
+complete leftmost subtree of that height, besides all earlier touched
+ones, each with at least $2^d$ leaves. A height-$d$ spine node on a path
+from the prefix to the view root requires $z_l\ge 2^{d-1}$. For $d>1$
+the leaf must follow the leftmost subtree of height $d-1$, and for $d=1$
+the prefix must be nonempty. The resulting count summed over all heights
+is $O(\sum_d b2^{-d/2})=O(b)$.
+
+For the rest, charge each visited node to a hit with $k_i>b2^{d/2}$.
+Each path visits at most two nodes of a given height, one on and one
+off the spine. Including leaves, the entire union costs
+\begin{equation}\label{eq:closed}
+             O\left(b+\sum_{i\text{ closed hit}}\lp(\delta_i/b)\right).
+\end{equation}
+Using the same global prefix for all lists avoids paying $b$ per list.
+
+\step{Repair after simultaneous hits}
+First mark ordinary paths from all hit leaves up to and including
+the first spine node, stopping at an existing mark. Bucket dirty internal
+nodes by height and record the greatest touched height. Both the number
+marked and this height in each affected list are bounded by the view
+path union there, since the view includes the spine down to height one.
+Now delete the leaves by pointer, ignoring minima until all edits finish.
+If a node has just one child left, contract it if it is the root.
+Otherwise borrow the adjacent child from a same-parent adjacent sibling
+of degree three if available, preserving order, and stop. If no such sibling
+is available, merge with an adjacent sibling, keeping the left node with
+three children. Remove the right node from the common parent, continuing
+upward only if necessary. Deleting a sole leaf clears the list directly.
+
+Mark all nodes with edited child lists, and when borrowing mark the
+\emph{common parent} as well. Its suffix minimum can change when a child
+moves onto the spine. Include the common parent's height in the dirty
+height bound even if its child pointers stay fixed.
+For example, let the two children of the ordinary root have leaves
+$(1,9)$ and $(2,6,7)$ in list order, with the numbers giving key order.
+Delete $1$ and let the left child borrow $2$. The ordinary root retains
+the same two children, but in the tournament view it covers only the
+right child. Its stored minimum must change from $2$ to $6$.
+Maintain ordinary parent links. Surviving internal spine nodes keep their identity
+at each height, because merging keeps the left node and lending from
+the spine moves the rightmost child. At every stage each dirty off-spine
+node and each pending deletion has a marked path up to its first spine
+ancestor. This holds after premarking. On a change of parent both old
+and new parent lists are touched, the sibling paths meet at the common
+parent, and a propagation from the spine explicitly marks the next spine
+node. Root contraction just removes the top. This proves the invariant
+by induction and covers every altered subtree minimum.
+
+Recompute live dirty off-spine nodes in increasing height, then recompute
+the spine from the highest affected surviving level down. Above it the
+stored suffix is unchanged. Use height buckets only through the greatest
+touched height, skipping removed records and clearing the buckets used.
+Extend the scan if needed by at most one level per borrow or merge.
+There is at most one borrow per deletion and every merge or contraction
+permanently removes an internal node. All edits beyond the path unions
+therefore cost $O(n)$ in total. Only hit lists need this repair.
+
+\begin{proof}[Conclusion of Proposition~\ref{prop:clock}]
+The heap rank bound and repairs charge the same unions. The left bound,
+the one-time charges for open groups, connector scans, and~\eqref{eq:closed}
+give~\eqref{eq:clock}. Each vertex enters at
+most one slot or chain, and group construction, left carries and all
+simultaneous tournaments use linear space. No estimate on the quality
+of $S$ was required.
+\end{proof}
+
+\section{Finding upper bounds by projection}\label{sec:sample}
+We would like to know a nearby sampled successor of every vertex.
+Sorting a dense sample is expensive, and even a sparse graph can retain
+many edges under repeated projection. We sort only a coarse sample.
+Finer samples supply representatives, whose positions relative to the
+coarse sample will be estimated on demand. Graph compression controls
+how much of the graph has to be processed at the next level.
+
+\subsection{Scales, samples and a common set of probes}
+Set $G_0=H$ and $G_r=H(G_{r-1})$ for $r\ge1$, retaining fine levels
+only while $G_r\ge2^{16}$. Let $p$ be the last retained index, possibly
+zero. For any fine level put $f=G_{r-1}$ and $g=G_r$. Then
+\begin{equation}\label{eq:scales}
+ g/2-2<\log f\le g-2,\qquad g^{12}\le f,\qquad 2g\le f .
+\end{equation}
+Indeed $g/2-2\ge12\log g$ in this range. Thus $p\le\log H$,
+$\sum_{r=1}^p G_r^{-\alpha}=O_\alpha(1)$ for each fixed $\alpha>0$,
+and $G_p$ has an absolute upper bound since $H(G_p)<2^{16}$.
+The last constant can be extremely large.
+
+For each label draw a depth equal to the number of initial zeroes before
+a one on independent fair bits. Stop at $\log H$ zeroes. For the coarse
+set $S_0$ require depth at least $\log H$ and sort it into the clock
+array $S$. At level $r\ge1$ take ordinary samples of depth at least
+$10\log G_r$. The probabilities are $1/H$ and $G_r^{-10}$ respectively.
+Set
+\[
+                    K_0=8H^2,\qquad K_r=8G_r^{12}\quad (1\le r\le p).
+\]
+For each $r$ let $T_r(x)$ consist of the first $K_r$ strict successors
+of $x$ in true order in the original instance, or all if fewer.
+
+If $p>0$, use the second independent depth to select probes with
+probability $\theta=2^{-\floor{(\log n)/3}}$, by testing whether the depth is at least $\floor{(\log n)/3}$.
+If more than $\ceil{2n\theta}$ probes occur, sort the entire instance
+and use the sorted array for requests. Otherwise enumerate $T_1(x)$ for
+each probe $x$. Add their union $F'$ to \emph{every} fine sample, obtaining
+sets $S_r$. Precompute each supplemental label's strict upper insertion
+index in $S$ by binary search. By~\eqref{eq:scales},
+\[
+                    S_0\subseteq S_1\subseteq\cdots\subseteq S_p .
+\]
+If $p=0$ omit probes and all fine-level operations.
+
+\step{Enumerating a probe list}
+Deduplicate outgoing lists by a target array stamped by source, keeping
+the first occurrence. Binary heapify a copy of each outgoing list by
+destination key. Start a priority queue with the root entry of the probe's
+list if present. On popping the minimum entry insert its at most two heap
+children. On the first occurrence of its destination report it and insert
+the root entry of that label's outgoing list if present. Use per-probe
+timestamps and stop after $K_1$ reports or on exhaustion.
+For any unreported reachable label take the first unreported label on a
+path to it. The corresponding entry in its predecessor's heap has an
+unprocessed ancestor, possibly itself, in the queue. This proves ordered
+reporting. Each popped entry starts at the probe or a reported label and
+ends at a reported label, so at most $(K_1+1)K_1$ are popped. A binary
+priority queue gives $O(1+K_1^2\log(2K_1))$ time per probe. Since there
+are at most $4n^{2/3}+1$ probes and $K_1=O(H^{12})$, total enumeration
+and insertion searches cost $O(n)$ after $O(n+m)$ preparation, and
+$|F'|=O(n/H)$. These asymptotic estimates use $H=O(\log(2n))$.
+
+\subsection{A simultaneous sampling event}\label{sec:event}
+We use an elementary bounded-difference estimate several times.
+For $t>0$ and independent coordinates, if changing coordinate $j$ alters a
+function $X$ by at most $d_j$, then
+\begin{equation}\label{eq:bd}
+       \Pr(X>\E X+t)\le \exp\left(-t^2/(2\textstyle\sum_j d_j^2)\right).
+\end{equation}
+Indeed reveal the coordinates in order. By coupling the remaining ones,
+the successive differences of conditional means are centered given the
+past and bounded in absolute value by $d_j$. Convexity bounds each
+conditional exponential moment by
+$\cosh(\lambda d_j)\le\exp(\lambda^2d_j^2/2)$.
+Iterate and apply Markov's inequality with $\lambda=t/\sum_j d_j^2$.
+For a constant function the assertion is immediate.
+
+Call level $r$ a \emph{hit} for rank $i$ if $|T_r(v_i)|<K_r$ or
+$S_r$ meets $T_r(v_i)$. No test for hits is performed.
+\begin{lemma}\label{lem:sample}
+With failure probability $O(n^{-8})$ the probe cap holds, level zero
+hits every rank, and each fine level with $g=G_r$ misses at most $n/g^2$
+ranks. Simultaneously in every interval of $d$ consecutive ranks, the
+coarse count $X$ and ordinary fine count $X_r$ satisfy
+\begin{equation}\label{eq:conc}
+ d/(2H)-16H\le X\le 2d/H+17H,\qquad X_r\le 2d/g^{10}+16H .
+\end{equation}
+The sentinel may be included as one coarse sample of rank $n+1$.
+\end{lemma}
+\begin{proof}
+For a sum of independent indicators of mean $\mu$ we have
+$\E 2^X\le e^\mu$ and $\E 2^{-X}\le e^{-\mu/2}$ by multiplying the
+moments. Thus an upper threshold $2\mu+16H$ or a lower threshold
+$\mu/2-16H$ has failure probability at most $2^{-16H}$ on the respective
+side. Take a union bound over $O(n^2(1+p))$ choices and allow for the
+sentinel. The upper moment also bounds probe overflow by
+$\exp(-\Omega(n^{2/3}))$. Coarse misses have total probability at most
+$n e^{-8H}=O(n^{-10})$.
+
+Fix a fine level. A label present in at least $\sqrt n$ of the lists
+$T_r(x)$ is missed by the probes with probability at most $e^{-n^{1/6}}$,
+since $T_r(x)\subseteq T_1(x)$. Work with untruncated probe sets for
+this argument and add the overflow probability separately. Take a union
+bound over these frequent labels. Among the full lists containing no
+frequent label, the expected number missed by ordinary samples is at most
+$n\exp(-K_r/g^{10})=ne^{-8g^2}$. Changing one ordinary indicator affects
+at most its frequency among these lists. The sum of squared frequencies
+is at most $\sqrt n\cdot nK_r$. By~\eqref{eq:bd} the probability of
+exceeding $n/g^2$ misses is at most
+$\exp(-\Omega(\sqrt n/(g^4K_r)))$. As $g^4K_r\le8H^{16}$ we may sum
+these probabilities over all fine levels. Only marginal independence
+across labels at a fixed level was used.
+\end{proof}
+
+\subsection{A graph with fewer edges may certify more comparisons}
+The following auxiliary result uses arbitrary true comparisons. It is
+proved in Appendix~\ref{sec:compress}.
+\begin{theorem}[Comparison graph compression]\label{thm:compress}
+Given $N\ge1$ labels and $E$ increasing edge records, a randomized
+algorithm always produces a graph on exactly these labels with at most
+$256N$ strictly increasing edges. Every input edge is covered by a directed
+path. With $h=\ceil{\log(2N)}$ the algorithm uses at most $256N$ fair bits,
+$O(N+E)$ words, and $O(E+Nh)$ time on every tape. For fixed input and true
+order, some absolute $C$ satisfies
+\begin{equation}\label{eq:time}
+ \Pr\{\text{time}>C(N+E)\}\le
+        \exp\left(-\Omega(N^{1/3}/h^{16})\right)
+\end{equation}
+for sufficiently large $N$.
+\end{theorem}
+
+On a complete bipartite graph directed from $A$ to $B$, every edge is a
+cover. Preserving exactly the same reachability on these labels requires
+all edges. With comparisons we may find the maximum $a$ of $A$ and
+minimum $b$ of $B$, link the other members of $A$ to $a$, link $a$ to
+$b$, and link $b$ to the other members of $B$. Figure~\ref{fig:compress} illustrates
+the construction. The theorem exploits this freedom on general graphs. Only an auxiliary copy is strengthened.
+
+\subsection{Projection and the representative forest}
+Keep the input graph intact for the static heap, probe lists, buffered
+subproblems and counting. On a working copy, projecting a DAG $D$ to a
+subset $R$ means computing in reverse topological order
+\[
+ h_D(x)=\min\big(\{x:x\in R\}\cup
+                 \{h_D(y):x\to y\text{ in }D\}\cup\{\infty\}\big).
+\]
+This is the earliest reachable sample, allowing a path of length zero.
+Replace each edge by the edge of its two images, dropping loops,
+duplicates and edges incident to infinity. Use dense local identifiers
+and buckets by source with target stamps. Each projection costs linear
+time and space in the current graph, including topological sorting.
+
+\begin{procedure}{Build representatives}
+\item Start with the original graph. For $r=p,p-1,\ldots,0$ do steps 2--4.
+\item Select $S_r$ within the current vertex set by depth and supplemental
+flags. If the cumulative size of the fine sets would exceed $4n$, abandon
+preprocessing and serve this instance by sorting.
+\item Project to $S_r$. At the first projection save each label's image
+as its entry. At subsequent projections store the image of each departing
+sample as its parent and $r+1$ as its birth level.
+\item If $r>0$, apply Theorem~\ref{thm:compress} to the projected graph
+using the next $256|S_r|$ reserved bits, skipping empty graphs. Continue
+with its output. At $r=0$ retain just the coarse array and forest.
+\end{procedure}
+Coarse labels and infinity are roots of level zero. Birth is the smallest
+level containing a sample, so parent levels decrease strictly. Equal
+successive images are implicit. The forest, entries and later query records
+use $O(n)$ words. To test membership at a new level it suffices to scan
+the current labels, by nesting.
+
+Let $Y_{r,i}$ be the true rank of the composed image of $v_i$ at level
+$r$, with infinity persistent. Every edge has nondecreasing images because
+the reachable sample set can only shrink along it. When the last image
+on a path is finite, all images there are finite and give a path after
+suppressing repetitions. Compression maintains this reachability. If
+$v_i$ originally reaches $x\in S_r$, then $x$ represents itself through
+level $r$ and the composed image continues to reach $x$. Also all new
+edges increase in true key. Therefore
+\begin{align}
+ i\le Y_{p,i}\le\cdots\le Y_{0,i}\le n+1,\qquad&
+ Y_{r,i}\le \operatorname{rank}(x)\quad(v_i\preceq x,\ x\in S_r),
+ \label{eq:rep}\\
+ \#\{j:i\prec j,\ j<Y_{r,i}\}&\le K_r
+       \quad\text{on a hit at }r. \label{eq:hit}
+\end{align}
+Indeed, on a hit with a full list the image is at most the last rank
+on the list. The image itself need not be reachable from $v_i$ in $P$.
+
+\step{Example of an indirect bound}
+Consider the projection operation alone on labels $1<2<3<4$ with edges
+$1\to2$ and $1\to4$. Project first to $\{2,3,4\}$. Label $1$ maps to
+$2$, giving the edge $2\to4$. Project next to $\{3,4\}$. Label $2$ now
+maps to $4$, although $2$ had no successor in the input. The composed
+bound is valid because $2<4$ is true. Using the fine representative $2$
+itself, strict insertion into the coarse array would give the still
+better upper key $3$.
+
+\step{Summing graph sizes}
+Write $N_r=|S_r|$, and $E_r$ for the edge count just before compression.
+If $p>0$, $E_p\le m$ and $E_r\le256N_{r+1}$ for $1\le r<p$. Hence
+\begin{equation}\label{eq:edges}
+ \sum_{r=1}^p(N_r+E_r)\le m+257\sum_{r=1}^p N_r .
+\end{equation}
+This pays also for scanning the compressed graphs at the next projections,
+up to a constant factor and the initial $O(n+m)$. On the event of
+Lemma~\ref{lem:sample},
+\[
+ \sum_{r=1}^p N_r\le\sum_{r=1}^p 2n/G_r^{10}+p(16H+|F'|)\le4n,
+ \qquad n/(4H)\le z\le 2n/H+17H
+\]
+for sufficiently large $n$, by~\eqref{eq:scales} and $p\le\log H$.
+The coarse sort costs $O(n)$ on this event. Every fine call has
+$N_r\ge z$. Given the samples and all preceding calls, its graph is fixed
+and the reserved bits are fresh. By~\eqref{eq:time} even a union bound
+over $p$ calls adds $O(n^{-8})$ failure probability. Thus preprocessing
+costs $O(n+m)$ except with probability $O(n^{-8})$. Call the conjunction
+of these good events $\mathcal G$. Bounded sizes are covered by increasing
+the probability constant.
+
+Even outside $\mathcal G$, the cap is tested before spending bits on an
+excess level. The scan detecting excess reads only the preceding graph.
+There are at most $1024n$ compression bits, and~\eqref{eq:edges} for
+the completed levels plus the sorting bounds give $O(m+n\log(2n))$
+worst-case time. Only two successive working graphs, the original
+instance and linear auxiliary space are needed.
+
+\section{Queries in the representative forest}\label{sec:query}
+An upper index for a representative is useful even if we have never
+compared the activated key to that representative. Define
+\[
+ A(y)=\min\{k:S[k]>y\},\qquad A(\infty)=z+1,\qquad
+ A_j=A(\text{image at level }j).
+\]
+In one activation write $c=c_i$ and $t=t_i$. Then
+$c<A_p\le\cdots\le A_0$. Strict comparison at insertion is essential
+when the image is $v_i$ itself. Coarse samples know their own index
+plus one. Supplemental labels already know $A(y)$.
+
+A call on a node returns a status and an index. A successful call can
+be refined by its children. A short distance or a skip ends refinement
+for this activation. Every ordinary nonroot without a precomputed answer
+starts with counter zero and no saved interval. A saved triple $(l,v,c_0)$
+bounds the fixed index $A(y)$ between $l$ and $v$ and records the clock
+at creation.
+
+\begin{procedure}{\proc{Upper}$(y,c)$, starting at the entry of the activated label}
+\item For infinity, a coarse sample or a supplemental label return
+$(\ok,A(y))$. Otherwise put $r=\text{birth}(y)$ and $g=G_r$.
+\item Put $k=\min(c+64H,z+1)$. If $y<S[k]$, return $(\Near,k)$.
+\item If a saved triple satisfies
+$l-c\ge\ceil{(v-c_0)/2^{g^2}}$, return $(\ok,v)$.
+\item Call $\proc{Upper}(\text{parent}(y),c)$, obtaining $(\sigma,u)$.
+If $\sigma\ne\ok$, pass the pair back unchanged.
+\item If the counter is below $g^3$, increment it and return $(\Skip,u)$.
+\item Locate $A(y)$ approximately in $[c+1,u]$ as below. Save $(l,v,c)$,
+reset the counter to zero and return $(\ok,v)$.
+\end{procedure}
+
+Step 5 creates an \emph{actual skip}, distinguished from passing one back.
+In step 6 put $A=A(y)$. Compute $\floor{\log(A-c)}$ by searching down
+from $m'=\floor{\log(u-c)}$ at offsets $0,1,2,4,\ldots$ capped at $m'$,
+then bisect the bracket of exponents. The test $A-c\ge2^k$ for $k>0$
+is $S[c+2^k-1]\le y$, and at zero is automatic. Intersect the resulting
+power-of-two range with $[c+1,u]$. Bisect on integer indices for at most
+$4g^2$ steps, stopping at a singleton if reached. The resulting interval
+satisfies
+\begin{equation}\label{eq:new}
+ c<l\le A\le v\le u,\qquad v-l\le 2^{-4g^2}(A-c).
+\end{equation}
+This follows by halving the integer span, rounding down, from an initial
+span below $A-c$. The cost is
+\begin{equation}\label{eq:find}
+ O\left(g^2+\log\left(1+\log\frac{u-c}{A-c}\right)\right).
+\end{equation}
+Tabulate integer floor logarithms through $n+1$ by halving in linear time.
+The reuse test compares $l-c-1$, after requiring $l>c$, with
+$(v-c_0-1)$ shifted right by $g^2$, taking zero for shifts at least
+the word width. Cap index arithmetic before overflow. The large powers
+in the analysis need never be represented.
+
+On every tape a returned index is at least $A(y)$, by induction and
+monotonicity along the parent path. Thus the entry's answer $u_i$ is
+a strict upper bound for activation regardless of status. No previously
+activated label needs to be moved.
+
+\subsection{How one saved interval controls all coarser levels}
+\begin{lemma}\label{lem:accuracy}
+For a successful return $v$ at birth level $r\ge1$, on the path of
+this activation,
+\[
+ v\le A_0,\qquad
+ v-A_j\le 2^{-4G_j^2+\sum_{k=j}^rG_k^2}(A_j-c)
+           \le 2^{-2G_j^2}(A_j-c)\qquad(1\le j\le r).
+\]
+The looser bound also holds at finer levels where the node is still
+its own image. An exact return satisfies all these bounds there.
+\end{lemma}
+\begin{proof}
+An exact return is at most every coarser index. Consider creation at clock
+$c_0$ after a successful parent return from level $h<r$. For $j\le h$
+inherit the parent's bounds, since the new upper endpoint never exceeds
+the parent's answer. For $h<j<r$ the index is that of the parent itself.
+If the parent is inexact, its exponent for its own level is $-3G_h^2$,
+at most $-4G_j^2$ by~\eqref{eq:scales}. For $j=r$ use~\eqref{eq:new}.
+Thus before any reuse one may omit the last $G_r^2$ in the exponent.
+At reuse, with $g=G_r$, we have
+\[
+ A_r-c\ge l-c\ge 2^{-g^2}(v-c_0)\ge 2^{-g^2}(A_r-c_0).
+\]
+Replacing $A_r$ by any $A_j\ge A_r$ gives
+$A_j-c\ge 2^{-g^2}(A_j-c_0)$ by adding the same nonnegative
+quantity to the two distances before scaling. Each reuse compares directly to creation, so it loses
+at most the one $g^2$ term. This proves the induction over successful
+creations and reads. Finally $\sum_{k=j}^r G_k^2\le4G_j^2/3$.
+At a finer level representing the same node the index is unchanged and
+the allowed relative error increases.
+\end{proof}
+
+In the remainder of the large-batch analysis assume $\mathcal G$.
+If the entry returns successfully set $e_i=p$. If an actual skip occurs
+at level $r$, set $e_i=r-1$. In either case the returned $u_i$ satisfies
+$u_i\le A_0$ and the looser error bound for all $1\le j\le e_i$, by
+the lemma applied to the entry or the successful parent. Write $U_i$
+for the rank of $S[u_i]$. We obtain
+\begin{equation}\label{eq:rank}
+ U_i-Y_{j,i}\le C\big(B+2^{-2G_j^2}(Y_{j,i}-t_i)\big)
+              \qquad(0\le j\le e_i),
+\end{equation}
+where the second term can be dropped for $j=0$. Indeed, if $U_i>Y_{j,i}$,
+the number of samples in $(Y_{j,i},U_i]$ is $1+u_i-A_j$ and
+$A_j-c_i\le 2(Y_{j,i}-t_i)/H+18H$. Apply the lower bound
+in~\eqref{eq:conc} to the former count. This argument applies also to a
+parent's intermediate answer for its guaranteed levels. A $\Near$
+return instead gives $U_i-t_i=O(B)$ immediately.
+
+\section{Summing the costs of all levels}\label{sec:cost}
+The analysis counts every query performed, including queries on labels
+whose final extraction cost may be paid at a much coarser level.
+For level $r\ge1$ let $T_r^*$ be the number of actual skips and $D_r^*$
+the number of executions of step 6. We first bound the number of calls,
+then the cost of their searches, and finally the remaining term
+in~\eqref{eq:clock}.
+
+\subsection{Counting skips without charging each activation at every level}
+\begin{lemma}\label{lem:skips}
+With $g=G_r$,
+\[
+           D_r^*\le n/(g^3+1),\qquad
+           T_r^*=O((n+L)/g^{5/3}).
+\]
+The first bound holds on every tape.
+\end{lemma}
+\begin{proof}
+The counter requires $g^3$ actual skips per location, and one activation
+visits a birth level at most once. For the second bound, consider actual
+skips at the same representative $y$ of birth $r$. It must be an ordinary
+sample. Use $y$ also for its rank. If the first and last distances $A(y)-c$
+in a collection of these skips differ by a factor at most $2^{g^2-2}$,
+there are at most $g^3$ of them. Indeed a location in between, at clock
+$c_0$ with $D=A(y)-c_0$, would give through the last clock $c$
+\[
+ l-c\ge (4\cdot 2^{-g^2}-2^{-4g^2})D
+       \ge 2^{-g^2}(1+2^{-4g^2})D\ge 2^{-g^2}(v-c_0).
+\]
+The reuse test would remain true, preventing a last skip. Without a
+location the counter never resets. This allows arbitrary intervening
+queries at other entries.
+
+Set aside level-$r$ misses, ranks with $o_i<b_i/g^2$ and those with
+$a_i>2^{g^2/4}b_i$. There are at most $n/g^2$ of each of the first
+two kinds by Lemma~\ref{lem:sample} and counting offsets. The third kind
+costs $O((n+L)/g^2)$ ranks by~\eqref{eq:age} and Lemma~\ref{lem:tail}.
+Every actual skip has $A(y)-c_i>64H$. There are exactly $A(y)-c_i-1$
+coarse samples in $(t_i,y]$, so~\eqref{eq:conc} yields
+\begin{equation}\label{eq:ratio}
+             (y-t_i)/(4H)\le A(y)-c_i\le4(y-t_i)/H .
+\end{equation}
+This estimate needs just the short-distance test, and holds for step 6 too.
+
+\step{Nearby representatives}
+For $y-i\le b_i$ in a given batch of length $b$, all these $y$ lie within
+$2b$ ranks starting at its first slot. There are at most
+$4b/g^{10}+16H\le5b/g^{10}$ ordinary samples there since $b\ge H^2$
+and $g^{12}\le H$. For the remaining skips
+$b/g^2\le y-t_i\le(1+2^{g^2/4})b$. By~\eqref{eq:ratio} the factor
+between coarse distances is at most
+$16g^2(1+2^{g^2/4})\le2^{g^2-2}$. Thus at most $5n/g^7$ skips of this
+type occur, including possible $y=i$.
+
+\step{Distant representatives}
+Mark each remaining skip with $d_i=y-i>b_i$. By~\eqref{eq:hit} it has
+at most $K_r$ strict successors in $[i,i+d_i)$. Assign it to the dyadic
+cell containing $i$ of size $s=2^{\floor{\log d_i}}$. For a fixed cell
+the representatives lie in it or the next two cells of the same size.
+Since $s>B/2$, their number is at most $6s/g^{10}+16H\le7s/g^{10}$.
+For the same $y$ we have $s\le y-t_i<2s(1+2^{g^2/4})$, again within
+the required factor after~\eqref{eq:ratio}. Thus at most $7s/g^7$ marks
+are assigned to a cell of size $s$.
+
+Apply Lemma~\ref{lem:sparse} with
+$\rho=7/g^7$, $\eps=g^{-5/3}$, $A=\ceil{g^{5/3}}$, $F=A^2$ and $k=2g^5$.
+Here $A/\eps^2\le2g^5$, $\log C_{K_r}\le8+24\log g$, and
+$k+2\ceil{\log F}+4F+5\le3g^5$ for $g\ge2^{16}$. Multiplication by $\rho$
+gives at most $21/g^2\le\eps$. This proves the desired bound.
+\end{proof}
+
+Each activation has just one call that makes no recursive call. When a
+parent succeeds, its caller either skips or locates. A parent cannot
+return $\Near$ to a caller that failed its own short-distance test,
+by monotonicity of $A$. An actual skip at $r$ can be passed back by at
+most $p-r\le\log G_r$ callers. All work outside step 6 thus costs
+\begin{equation}\label{eq:stack}
+ O\left(n+\sum_{r=1}^p\big((1+\log G_r)T_r^*+D_r^*\big)\right)=O(n+L)
+\end{equation}
+by~\eqref{eq:scales} and Lemma~\ref{lem:skips}.
+
+\subsection{Locating indices}
+Put $q_{j,i}=\lp((Y_{j,i}-i)/b_i)$ and $\eta_i=\log(b_i/o_i)$.
+When locating at $r$, the parent has returned a successful upper index
+$u$. Apply~\eqref{eq:rank} for $r-1$ to that answer, and
+\eqref{eq:ratio} at $r$. In detail, $Y_{r,i}-t_i=\Omega(B)$ since
+$A_r-c_i>64H$, and $u-c_i$ is at most $2/H$ times the distance from
+$t_i$ to the rank of $S[u]$, plus $17H$. Therefore
+\[
+ \frac{u-c_i}{A_r-c_i}
+   \le C\left(1+\frac{Y_{r-1,i}-i}{a_i}\right).
+\]
+Since $a_i\ge o_i$, we can bound~\eqref{eq:find} by
+$O(g^2+\log(1+q_{r-1,i})+\eta_i)$. The fixed term sums to $O(n/g)$
+at level $r$. The offset tail $\#\{i:\eta_i>v\}\le n2^{-v}$ gives at
+most $gD_r^*+\int_g^\infty n2^{-v}\,dv=O(n/g)$ on these locations.
+
+On hits at $j$, \eqref{eq:hit} gives $Y_{j,i}-i\le r_i(K_j)$.
+For $j=r-1$, $K_j\le8G_j^{12}$ and~\eqref{eq:scales} give
+$u_{K_j}\le 100g$. The portion up to $100g$ of $q_{j,i}$ contributes
+at most $D_r^*\log(1+100g)$ to the logarithmic sum. The excess
+contribution even over all hits is at most
+\begin{equation}\label{eq:integral}
+ \int_{100g}^\infty
+ \frac{32L/v+2n2^{-v/2}}{(1+v)\ln 2}\,dv=O((n+L)/g),
+\end{equation}
+using Lemma~\ref{lem:tail}. The denominator comes from differentiating
+$\log(1+v)$.
+
+For locations where $r-1$ misses, group ranks by their first missed
+level $s<r$, which exists since level zero always hits. Each group has
+at most $n/G_s^2$ ranks and $q_{r-1,i}\le q_{s-1,i}$ by~\eqref{eq:rep}.
+Use the hit at $s-1$. Its low part costs at most
+$(n/G_s^2)\log(1+100G_s)$, its high part $O((n+L)/G_s)$ by the
+same integral. Since $\sum_{1\le s<r}1/G_s\le 1/g$, all locations at
+$r$ cost $O((n+L)/g)$. Summing over $r$ costs $O(n+L)$.
+
+\subsection{Paying for the chosen side}
+The two sides of the clock compare distances on the scale of sample
+counts. If $D=u_i-c_i<256H$, \eqref{eq:conc} gives
+$a_i\le U_i-t_i\le544B$. Otherwise $U_i-t_i\le3HD$.
+The side not chosen has length at least $HD/8$, since for a left choice
+$(i,U_i]$ contains at least $\floor{D/2}$ samples and for a right choice
+$(t_i,i]$ does. Apply the upper count in~\eqref{eq:conc}. Therefore
+\[
+        \delta_i\le C\big(B+\min(a_i,U_i-i)\big).
+\]
+Since $b_i\ge B$, it remains to sum $Q_i=\lp(\min(a_i,U_i-i)/b_i)$.
+Pay constant cost for every $\Near$ return. For the other entries put
+$d_{j,i}=\min(a_i,Y_{j,i}-i)$.
+
+Process levels from coarse to fine \emph{only in the analysis}.
+On entering fine level $r$, each unpaid rank has a hit at $r-1$,
+has $e_i\ge r-1$, and satisfies
+\begin{equation}\label{eq:invariant}
+          \min(a_i,U_i-i)\le C(B+b_i+d_{r-1,i}).
+\end{equation}
+The initial bound, also used if $p=0$, follows from~\eqref{eq:rank}
+at level zero.
+\begin{enumerate}
+\item Set aside permanently all unpaid ranks with
+$\lp(d_{r-1,i}/b_i)\ge g^{3/2}$, for $g=G_r$. Across \emph{all} levels
+apply Theorem~\ref{thm:joint} once to their disjoint union, choosing
+$d_i=d_{r-1,i}$ and $K_i=K_{r-1}$ at the removal level.
+These positive radii qualify by~\eqref{eq:age} and~\eqref{eq:hit}.
+Since $2\log(1+K_{r-1})\le g^{3/2}$ by~\eqref{eq:scales},
+the corresponding summand in~\eqref{eq:joint} covers at least half of
+$\lp(d_i/b_i)$. By~\eqref{eq:invariant} these $Q_i$ sum to $O(n+L)$.
+\item At this level each remaining $Q_i$ is $O(g^{3/2})$. Pay for and
+remove misses at $r$, ranks with $a_i>2^{g^2}b_i$, and those with
+$e_i=r-1$. Their respective numbers are at most $n/g^2$,
+$O((n+L)/g^2)$ and $T_r^*$ by the sampling, weak-tail and skip lemmas.
+The cost is $O((n+L)/g^{1/6})$, summable over $r$.
+\item Survivors have a hit at $r$ and $e_i\ge r$. If $d_{r,i}=a_i$,
+\eqref{eq:invariant} holds with $r$ replacing $r-1$ directly.
+Otherwise $Y_{r,i}-t_i\le 2a_i\le 2^{1+g^2}b_i$, so~\eqref{eq:rank}
+gives the new bound with a common absolute constant, including when
+$Y_{r,i}=i$. No constant is multiplied from one level to the next.
+\end{enumerate}
+Finally $G_p$ and $K_p$ are absolutely bounded. Apply
+Theorem~\ref{thm:joint} at level $p$ to all surviving positive radii,
+adding at most $\log(1+K_p)$ per rank. Zero radii cost a constant by
+the invariant. Hence $\sum_i Q_i=O(n+L)$.
+
+\begin{proof}[Conclusion of Proposition~\ref{prop:engine}]
+On $\mathcal G$, combine preprocessing, \eqref{eq:stack}, the location
+sum, and Proposition~\ref{prop:clock}. The bounds above hold for any
+legal batch sizes after fixing this one event. On an arbitrary tape
+each query visits at most $p+1$ levels and each step 6 costs
+$O(G_r^2+\log\log(4n))$. Each execution at level $r$ consumes $G_r^3$
+previous skips and one further visit there. Only the first bound of
+Lemma~\ref{lem:skips} is needed. Summing over the at most $n$ activations
+and using~\eqref{eq:scales} gives a total query cost of
+\[
+ O\left(n(p+1)+\sum_{r=1}^p
+      \frac{n(G_r^2+\log\log(4n))}{G_r^3+1}\right)
+ = O\bigl(n(1+\log H+\log\log(4n))\bigr).
+\]
+The sum is empty if $p=0$. This is $O(n\log(2n))$ on every tape, and
+\eqref{eq:clock} adds $O(m+n\log(2n))$. Storage is
+linear throughout. All fallbacks are finite sorts. This proves the
+proposition.
+\end{proof}
+
+\section{Uniform strategies for the smallest buffers}\label{sec:micro}
+Return to the global size $n$. A first buffer has size less than $2B(n)$
+and a second buffer has size at most
+\[
+                 t_* = 2H(2H(n)^2)^2=O((1+\log\log(4n))^2).
+\]
+We first derive a comparison strategy with expensive internal arithmetic,
+then compile it into a table for precisely these small instances.
+
+\begin{lemma}\label{lem:strategy}
+On a fixed graph with $s$ labels a deterministic online strategy uses
+$O(s+\log M)$ key comparisons, with $M$ defined by the actual local sizes.
+The computation that chooses comparisons can be performed by enumeration.
+\end{lemma}
+\begin{proof}
+Form all feasible tables over all compositions of $s$, by enumerating
+extensions and cuts and deduplicating. Give each table $W$ of sizes
+$\mathbf d$ positive weight $\pi(W)=2^{1-s}/M(P,\mathbf d)$, so the
+total weight is one. Write $W(x)$ for a label's batch number. Upon
+observing $x<y$, remove all tables with $W(x)>W(y)$. Preserve ties.
+The actual table $W_*$ always survives, including for adaptive sizes.
+
+\step{Insertion}
+Maintain pivots $p_1<\cdots<p_l$ and satellites directly attached to
+pivots smaller than themselves. All these relations are certified by
+comparisons and hence respected weakly by every surviving table.
+Start empty and insert all labels in a fixed order. For each trial
+of inserting $x$, normalize the current weights to probabilities for
+the trial and set
+\[
+ d(W)=\#\{j:W(p_j)<W(x)\},\qquad
+ i=\min\{1\le k\le l+1:\Pr(d(W)\ge k)<1/4\}.
+\]
+Use sentinels $p_0=-\infty,p_{l+1}=\infty$. Keep this $i$ fixed during
+the trial.
+\begin{enumerate}
+\item If $p_i<x$, attach $x$ to $p_i$ and double the weights of surviving
+tables satisfying $W(p_i)<W(x)$. Finish this insertion.
+\item Otherwise, if $p_{i-1}<x$, insert $x$ as a new pivot in that gap,
+leaving all existing attachments intact. Finish this insertion.
+\item Otherwise $x<p_{i-1}$. Retry with the filtered weights.
+\end{enumerate}
+A retry removes at least one quarter of the initial weight of the trial,
+since all tables with $d(W)\ge i-1$ are excluded. In particular the
+number of tables decreases strictly, so the trials terminate.
+An attachment increases total weight by at most a factor $5/4$, since
+only tables with $d(W)\ge i$ gain. Other successful insertions cannot
+increase total weight.
+
+\step{Extraction}
+Concatenate groups in pivot order, each pivot followed by its satellites
+in a fixed order. On request $b$, inspect prefixes of this sequence of
+lengths $b,2b,4b,\ldots$ capped at the remaining size. In each find the
+$b$th smallest key $x$ by linear selection. Stop if all labels were
+inspected or $x$ is strictly below the pivot of the first uninspected
+label. That pivot lower bounds every uninspected key, even if it is
+itself in the prefix. Output the $b$ smallest inspected labels.
+Selected pivots form a prefix of the pivot list, and each selected
+satellite accompanies its pivot. Remove the complete groups of selected
+pivots and reinsert their unselected satellites.
+
+If there are $a$ such reinsertions, these groups occupy the first $b+a$
+positions. Every tested prefix of length at least $b+a$ passes the stopping
+test, because every surviving pivot exceeds the true $b$th key.
+Doubling therefore costs $O(b+a)$ comparisons, including all selection
+and stopping tests. Filter tables on all comparisons.
+
+\step{Weight balance}
+Let $R$ and $F$ count reinsertions and failed trials over the run.
+Every attachment with $W_*(p_i)<W_*(x)$ leads to exactly one reinsertion,
+since the satellite stays attached until that pivot leaves. These are all
+the reinsertions. Thus
+\[
+ \pi(W_*)2^R\le(5/4)^{s+R}(3/4)^F,\qquad
+ (1-\log(5/4))R+\log(4/3)F
+ \le s-1+\log M+s\log(5/4).
+\]
+Both coefficients are positive. There are at most two comparisons per
+trial, so the claim follows including extraction.
+\end{proof}
+
+\step{Compiling the strategy}
+For each $1\le s\le t_*$ enumerate all $2^{s^2}$ directed adjacency
+matrices on local labels and ignore cyclic ones. For every compatible
+order and composition simulate the lemma, fixing all choices such as
+pivot tie rules and output order. For each matrix merge traces by common
+history into a tree. An action compares two labels and branches on one bit,
+reads the next size and branches on its value, writes a label, or indicates
+a batch or run boundary. Internal work is done during compilation. Common
+histories have the same next action because the simulated algorithm is
+deterministic and uses no unrevealed size or order information.
+The length branch has an array of at most $s+1$ entries. The number
+of actions in an actual run is $O(s+\log M)$.
+
+For a matrix there are at most $2^{s-1}s!$ simulations and at most that
+many candidate tables. A common denominator for the initial weights is
+$2^{s-1}$ times the product of all $2^{s-1}$ table counts, each at most
+$s!$. The bit lengths are at most $2^{O(s\log(2s))}$ throughout, since
+only sums, deletions, doublings and comparisons with constant multiples
+are needed and there are $O(s\log(2s))$ trials. Even naive exact bit
+arithmetic, enumeration, pairwise deduplication and trace merging per
+matrix fit in $2^{O(s\log(2s))}$ operations. Thus the entire table takes
+$2^{O(t_*^2)}=n^{o(1)}$ time and words.
+
+Before the first external request check $2t_*^2\le\floor{\log n}$ and
+limit compilation to $n$ elementary operations and $n$ words. If either
+test fails, sort the whole input instead. Both failures are confined to
+absolutely bounded sizes. The size test can use exponents of the powers
+of two, and the construction can stop before exceeding its counters.
+For an actual small buffer, choose any local numbering, initialize a zero
+word and set a bit per local edge using precomputed row offsets. The size
+and matrix word index the root directly. Execute actions, translating labels
+on output. This costs $O(s+m_s+\log M)$ including encoding for $m_s$ local
+edges. No preinstalled advice or large-integer operations at query time
+are assumed.
+
+\step{\phantomsection Size of the cutoff}\label{cutoff}
+Even the size test alone requires $\floor{\log n}\ge 2^{27}$.
+Indeed, write $H(n)=2^a$. The power of two $H(2H(n)^2)$ rounds
+$3+2a$ up, and $\log n\le 2^a-2$. If $1\le a\le15$, then
+$H(2H(n)^2)\ge8$ and $2t_*^2\ge 2^{15}$. For $16\le a\le27$
+the corresponding bounds are $64$ and $2^{27}$. Both ranges fail.
+At $\log n=2^{27}$ we have $a=28$ and $t_*=8192$, so equality is
+possible. The compilation budget remains a separate test.
+
+\section{One event for all request sequences}\label{sec:global}
+A local probability statement alone does not justify selecting a buffer
+after seeing random choices. A second issue is that different histories
+can present the very same label set in different orders. We fix both the
+enumeration and the random input of each potential first buffer so that
+all histories agree on its preprocessing.
+
+\subsection{Canonical enumeration}
+Keep fixed original identifiers $x\in\{1,\ldots,n\}$ and original outgoing
+lists in input order after deduplication. Use copies when heapifying.
+Filter by membership stamps as in Section~\ref{sec:plan}. For first
+buffers we order the sources as follows, preserving the parent list order
+within each source.
+
+Set $w=\ceil{\log(2n)}$. Split the $w$-bit representation of $x-1$ into
+halves $a(x),b(x)$ whose lengths differ by at most one. Generate two
+independent arrays $U,V$ indexed by the respective halves, each entry
+holding $w$ independent fair bits. This takes $O(\sqrt n\log(2n))=O(n)$
+bit operations. In a buffer of size $s<2B(n)$ let $q=\ceil{\log(2s)}$.
+Use as a code the low $12q$ bits of
+\[
+                         U[a(x)]\mathbin{\mathrm{xor}} V[b(x)] .
+\]
+The bound $12q\le w$ for the maximum buffer size can be checked globally,
+sorting the input directly if it fails, again only for bounded $n$.
+Use a constant number of words if needed and handle full-width masks
+separately. Sort by twelve stable $q$-bit counting passes with at most
+$4s$ buckets each. On a collision of distinct labels, serve this buffer
+by sorting. Otherwise assign local identifiers in this code order.
+Two distinct labels differ in at least one half, so after fixing all
+other entries a private entry of the pair makes equality have probability
+$2^{-12q}$. A fixed buffer therefore collides with probability
+$O(s^{-10})$.
+
+Thereafter retain the order of surviving identifiers when projecting.
+Fix topological sorting, group order, cuts into blocks and all tie rules
+by local identifiers and fixed list orders. Use no history-dependent
+addresses in decisions. This gives a unique input and preprocessing
+trajectory for the same interval and random data. A collision itself
+depends only on this interval's labels and the arrays. The outer
+instance uses the original identifiers directly.
+
+\subsection{Assigning random bits}
+Before processing requests draw the two depths for each label twice,
+once for the outer instance and once for potential first buffers. Draw
+up to $\ceil{\log(2n)}$ initial bits per depth, stopping at the first
+one. Shorter local thresholds use these same depths. If $64n$ bits do
+not suffice, sort the whole input. This overflow has probability
+$\exp(-\Omega(n))$, since even reading to the first one for all $4n$
+depths would finish upon seeing $4n$ ones. Apply the lower exponential
+moment from Lemma~\ref{lem:sample} to $64n$ bits. Analyze independent
+depths before imposing this global cap and add overflow separately.
+
+Independently of the depths and enumeration arrays, draw two arrays of
+$1024n$ bits each for compression. Use one for the outer instance and
+partition the other into $n$ consecutive segments of $1024$ bits indexed
+by true rank. A potential buffer $I=[u,u+s)$ uses the concatenation
+of its $s$ segments. The start $u$ is one plus the number of labels
+delivered externally when the buffer is created. Therefore this does
+not require knowing any label's rank. Within that interval, successive
+compression calls receive disjoint blocks in order, as specified in
+Section~\ref{sec:sample}. The blocks for different potential intervals
+can overlap. Only disjoint first buffers actually run. This assignment,
+including the array construction, takes $O(n)$ bits and time.
+
+\subsection{Bounding all bad intervals together}
+For the analysis, give each of the $4n$ depths its own independent bit
+stream with the same individual truncation. Define all interval events
+and the variable $Z$ below on this product space. Reading the consumed
+prefixes in generation order has the same distribution as reading one
+fair stream. The capped implementation agrees with this experiment
+until the total consumption exceeds $64n$. We bound the overflow event
+separately. Thus changing one depth leaves the other depths fixed,
+whereas changing one bit of a concatenated stream could shift the
+starting positions of many later depths.
+
+For each fixed possible interval $I$ of length $1\le s<2B(n)$, let $E_I$
+denote a collision or failure of the local event $\mathcal G$. Directly
+sorted small instances can be declared good in the absence of a collision.
+By canonical enumeration and independence of arrays, depths and compression
+bits, Proposition~\ref{prop:engine} and its proof give $\Pr(E_I)=O(s^{-8})$.
+In applying that proof fix the enumeration first, then the samples, and
+expose fresh compression blocks successively within this interval.
+We never condition on the requester actually selecting $I$.
+
+Put $B=B(n)$ and define
+\[
+                Z=\sum_{I:\ 1\le |I|<2B}|I|^2\log(2|I|)\,\mathbf1_{E_I}.
+\]
+Even paying again for the entire deduplicated internal graph on each bad
+buffer is covered up to constants, since it has at most $s^2$ edges.
+Scans of edges leaving a buffer were already charged to its parent.
+There are at most $n$ intervals of each length, hence $\E Z=O(n)$.
+
+A single label's local depths or a single rank segment affects only
+intervals containing that position, at most $s$ of length $s$. Its bounded
+difference for $Z$ is at most
+\[
+                      D=\sum_{s<2B}s^3\log(2s)=O(B^4\log(2B)).
+\]
+One enumeration array entry is used by only $O(\sqrt n)$ identifiers,
+because the original identifiers are consecutive. Its bound is
+$O(\sqrt n D)$, and there are $O(\sqrt n)$ such entries. These are all
+the relevant independent coordinates. Their sum of squared bounds is
+$O(n^{3/2}D^2)$. By~\eqref{eq:bd},
+\[
+ \Pr(Z>\E Z+n)\le
+ \exp\left(-\Omega\left(\frac{\sqrt n}{B^8\log^2(2B)}\right)\right)
+ =O(n^{-3}).
+\]
+This uses $B=O(\log^2(2n))$. Adding the depth overflow probability
+by a union bound preserves $O(n^{-3})$. No union bound over request histories is
+needed.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Use the global tables and random input above and run the buffering
+algorithm of Section~\ref{sec:plan}. Every internal extraction is exact
+and the split returns precisely the requested prefix of its set. Every
+local sort and every small comparison strategy is exact. The recursion
+has two buffer depths, and positive requests exhaust it. The caps use
+finite fallbacks on every tape.
+
+Combine the outer good event, the depth budget and $Z=O(n)$. For each
+external composition, the outer large batches cost $O(n+m+L)$ by
+\eqref{eq:split}. At the first buffer depth the same split bound applies
+locally. At each depth the sums of sizes, internal edges and local log
+counts are at most $n,m,L$, respectively, using~\eqref{eq:local}.
+The small strategies have the bound of Section~\ref{sec:micro}, and
+bad first buffers add at most $O(Z)$. Filtering, selecting the pieces
+of prefetched batches and passing labels through the levels add
+$O(n+m)$. All these statements hold on one event with the claimed
+probability for the fixed graph and true order.
+
+On any tape the same size accounting with the worst-case bounds gives
+$O(m+n\log(2n))$ time, since $L\le\log(n!)$.
+The graph copies, active instances, tables and random data use
+$O(n+m)$ words. The failure probability times the worst-case time is
+$O(n+m)$, proving the expectation assertion even for a tape-dependent
+composition.
+\end{proof}
+The scale cutoff and the small-instance compilation can have large
+constants. This is an asymptotic bound on total time through explicit
+output. The algorithm below avoids both devices on rooted forests.
+
+\clearpage
+
+\section{A deterministic bound from subtree sizes}\label{sec:forest}
+We return to the input forest $T$ of Theorem~\ref{thm:forest}. Here
+each vertex has at most one parent, and the entire subtree of a vertex
+is available for counting before we see any keys. The algorithm uses
+only these sizes and a family of sorted chains. The proof uses the
+relations between the chains, including those absent from the heap.
+
+\subsection{A charge for each rank}
+Write $s(v)$ for the original subtree size of $v$, counting $v$ itself,
+and $s_i=s(v_i)$. Recall that $b_i$ is the size of the batch containing rank $i$.
+The sum in Section~\ref{sec:overview} is
+\begin{equation}\label{eq:D}
+ D(\pi)=\sum_{i=1}^{n}\lgp\frac{n}{s_i\,b_i} .
+\end{equation}
+A small subtree can belong to a level with many competing chains, increasing
+the cost of finding its key. A large batch can share that cost among
+several keys. Section~\ref{sec:heap} makes this tradeoff precise by bounding
+the total work by $O(n+D(\pi))$. The algorithm only sees the keys through
+comparisons. We fix the full order $\pi$ for the analysis.
+
+The following estimate turns the work bound for each order into the
+upper bound in Theorem~\ref{thm:forest}.
+
+\begin{theorem}[Pointwise bound]\label{thm:pointwise}
+There is an absolute constant $c$ such that for every rooted forest $T$
+on $n\ge 1$ vertices, every composition $\bb$ of $n$ and every linear
+extension $\pi$ of $T$, the quantity in~\eqref{eq:D} satisfies
+\begin{equation}\label{eq:target}
+  D(\pi)\le c\bigl(n+\log M(T,\bb)\bigr).
+\end{equation}
+\end{theorem}
+
+A uniform count of all extensions loses information here.
+The forest hook-length formula gives $n!/\prod_i s_i$ extensions, of which
+at most $\prod_j b^{(j)}!$ can give the same output. Thus
+\[
+ \log M\ \ge\ \log(n!)-\sum_i\log s_i-\sum_j\log(b^{(j)}!)
+ \ \ge\ \sum_i\log\frac{n}{s_i b_i}-n\log e .
+\]
+This estimate controls a \emph{signed} sum. For instance, let a chain of
+length $2r$ end in $r$ additional leaves, and request a batch of $2r$
+followed by $r$ singletons. The ratio of factorials gives only
+$M\ge r!/(2r)!$, although all $r!$ leaf orders give distinct outputs.
+The positive parts in~\eqref{eq:D} remove precisely this sort of cancellation.
+
+Section~\ref{sec:split} divides the extension into intervals. Each interval
+has a scale $\lambda$ and two matching conditions. The first lets us count
+choices at ranks in short batches. The second lets us move vertices with
+small subtrees into batches of size at most $\lambda$. The two counts require
+different rearrangements. Adding their bounds leaves terms of the form $m\log(n/m)$
+for $m$ designated objects in an interval.
+
+With $O(\log n)$ intervals a direct entropy estimate gives an error
+term of $O(n\log\log n)$. Section~\ref{sec:entropy} controls it
+by moving whole subtrees across intervals. If many different scales carry
+substantial mass, then vertices of small subtrees can be made available
+at earlier ranks in short batches. This forces many distinct outputs and
+bounds the error in terms of $M$. Section~\ref{sec:consequences} applies
+the result to reporting the label $v_r$ at each specified rank $r\in R$.
+On the family in Proposition~\ref{prop:gap}, $D(\pi)$ can exceed $\log M$
+by $\tfrac12 n\log\log n+O(n)$. Even the successful selection trials of
+our algorithm make at least $D(\pi)$ soft-heap extractions on these
+orders. This counts operations of a particular algorithm and leaves open
+the best possible number of key comparisons.
+
+\subsection{A bound from existing algorithms}\label{sec:single}
+How far can one get with a single scale? Suppose the number $q$ of
+batches is known in advance. Put $p_j=b^{(j)}/n$ and write
+$H(p)=\sum_j p_j\log(1/p_j)$. Combining forest sorting with selection
+from sorted lists at scale $q$ gives total time
+\[
+  O\bigl(n+\log M+n(\log q-H(p))\bigr).
+\]
+In particular, when all batch sizes are $O(n/q)$, the entropy deficit
+$\log q-H(p)$ is bounded by a constant.
+
+Let $V_q=\{v:s(v)\le q\}$.
+It is a union of whole subtrees. The remaining forest has at most
+$n/q$ leaves, since the original subtrees at those leaves are disjoint
+and each has more than $q$ vertices. Keeping one child edge at each
+nonleaf partitions this remainder into at most $n/q$ paths.
+
+Pack the component trees of $V_q$ intact into groups of at most $q$ vertices,
+starting a new group whenever the next tree does not fit. Two consecutive
+groups together have more than $q$ vertices, so there are $O(n/q)$ groups.
+Sort each group under its forest order by the algorithm of Haeupler
+et al.~\cite[Theorem~4.1 of the arXiv version]{haeupler}. A group of size $u$ has
+$u!/\prod_{v\text{ in group}}s(v)$ linear extensions by the forest
+hook-length formula~\cite[Theorem~1.1 and Proposition~3.2 of the arXiv version]{cpp}.
+Hence sorting all groups costs
+$O(n+A)$, where $A=\sum_{v\in V_q}\log(q/s(v))$. The groups and paths give
+$O(n/q)$ sorted lists. From their current suffixes, extract the next
+$b^{(j)}$ elements in $O(n/q+b^{(j)})$ time by
+\cite[Thm.~4.1 of the arXiv version]{kkzz}, then advance each list by its
+number of extracted elements. Lists of different lengths may be padded
+implicitly with distinct sentinels above all remaining keys. All extractions
+together take $O(n)$ time.
+
+To bound $A$, fix an extension of the complement of $V_q$ and append any
+extension of $V_q$. A fixed output allows at most $b_i$
+choices at each appended position $i$. Thus
+\[
+  \log M\ge\log(|V_q|!)-\sum_{v\in V_q}\log s(v)
+                       -\sum_{i=n-|V_q|+1}^n \log b_i.
+\]
+Using $\log(|V_q|!)\ge |V_q|\log |V_q|-|V_q|\log e$ and $|V_q|\log(n/|V_q|)=O(n)$ gives
+\[
+ A\le\log M+O(n)+n\sum_j p_j\max\{0,\log(qp_j)\}.
+\]
+The negative terms discarded from $\sum_j p_j\log(qp_j)=\log q-H(p)$
+have total magnitude at most $1/(e\ln 2)$, by maximizing $-x\log x$
+on $[0,1]$. This proves the bound.
+
+To see the cost of fixing one scale, return to the chain with $2r$ leaves
+in Section~\ref{sec:model}, with all $r$ singleton batches first.
+This packing sorts whole groups of leaves, spending $\Omega(r\log r)$
+comparisons in the worst case despite $\log M=O(r)$. The heap in the
+next section lets chains at different scales contribute to the same batch.
+
+\newcounter{algorithm}
+\section{A binary heap of sorted chains}\label{sec:heap}
+Our data structure maintains a set of sorted chains. Each chain has a
+permanent place in a binary heap, even after it is exhausted. A fresh
+selection query on the heap may return several copies of a single key.
+The essential property is that the work charged to these copies is shared
+across all chains contributing to the current batch.
+
+\begin{proposition}\label{prop:algorithm}
+For any admissible order $\pi$, the batches can be reported in
+$O(n+D(\pi))$ total time using $O(n)$ auxiliary words. The algorithm reads
+the sizes in sequence and finishes each batch before reading the next size.
+\end{proposition}
+
+\subsection{Construction in linear time}
+Assign $v$ to level $j(v)=\lceil\log(n/s(v))\rceil$. At level $j$ the subtree sizes lie in
+$[n2^{-j},n2^{1-j})$. Two children at the same level as their parent would already
+account for at least $n2^{1-j}$ vertices. Each connected component of a level is
+therefore a chain. Levels are nondecreasing down any root-to-leaf path, so the last
+vertices of distinct chains at level $j$ are incomparable. Their subtrees are disjoint.
+It follows that the number $g_j$ of chains at this level is at most $2^j$.
+
+Compute $s(v)$ in postorder. Tabulate the levels for $s=n,n-1,\ldots,1$ by maintaining
+the least integer $j\ge0$ with $2^j s\ge n$. Start at zero and only increase $j$.
+The product stays below $2n$ and $j$ increases at most $\lceil\log n\rceil$ times.
+Scanning the edges now produces the chains and records the chain of every vertex.
+
+We build the binary min-heap shown in Figure~\ref{fig:heap}.
+\begin{itemize}
+\item Each chain has a permanent auxiliary node called its \emph{slot}. Its only child
+is the first remaining vertex of the chain, if any. Each remaining vertex is a \emph{real}
+node with its chain successor, if present, as its only child.
+\item For each nonempty level build a balanced binary tournament with these slots as
+leaves. Splitting the leaves into halves recursively gives height at most
+$\lceil\log g_j\rceil\le j$. A one-leaf tournament consists of its slot.
+\item Connect the tournaments by a right spine in order of increasing level. Each spine
+node has its tournament on the left and the next spine node, if any, on the right.
+\end{itemize}
+All slots, tournament internal nodes and spine nodes are auxiliary. Each stores a
+pointer to the minimum real key below it, or $+\infty$ if empty. Break equalities by
+a fixed preorder numbering of the initial heap, including ties at infinity.
+After a chain loses a prefix, every surviving ancestor still precedes its descendants.
+This gives a strict heap order. A nonempty level contributes $g_j$ slots, $g_j-1$ tournament
+internal nodes and one spine node. Thus there are $2\sum_j g_j\le 2n$ auxiliary
+nodes. Computing all minima from the bottom up takes linear time.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  x=1cm,y=1cm,font=\small,text=ink,
+  key/.style={circle,draw=ink,fill=white,line width=.55pt,minimum size=5.5mm,inner sep=0pt},
+  selected/.style={key,draw=accent,fill=accent,text=white},
+  aux/.style={rectangle,draw=ink!75,fill=white,line width=.5pt,minimum size=5.2mm,inner sep=0pt},
+  pathnode/.style={aux,draw=accent,fill=accent!12,line width=1.1pt},
+  edgeplain/.style={draw=ink!75,line width=.5pt},
+  hitpath/.style={draw=accent,line width=1.1pt},
+  subsize/.style={font=\footnotesize,text=ink!85,anchor=west,inner sep=0pt}
+]
+\node at (2.45,5.20) {\textbf{(a)}\enspace Forest};
+\node at (10.15,5.20) {\textbf{(b)}\enspace Binary heap};
+\draw[ink!24,line width=.4pt] (5.55,0.05) -- (5.55,5.40);
+
+% The parent of 4, 6 and 7 is 3. The parent of 8 is 5.
+\node at (1.38,4.53) {$j=1$};
+\node at (4.08,4.53) {$j=2$};
+\node[selected] (f1) at (1.38,3.84) {$1$};
+\node[selected] (f3) at (1.38,2.66) {$3$};
+\node[selected] (f2) at (4.08,3.84) {$2$};
+\node[key] (f5) at (4.08,2.66) {$5$};
+\node[selected] (f4) at (0.12,1.14) {$4$};
+\node[key] (f6) at (1.38,1.14) {$6$};
+\node[key] (f7) at (2.64,1.14) {$7$};
+\node[key] (f8) at (4.08,1.14) {$8$};
+\draw[ink,line width=.85pt] (f1) -- (f3) (f2) -- (f5);
+\draw[edgeplain,dashed] (f3) -- (f4) (f3) -- (f6) (f3) -- (f7) (f5) -- (f8);
+\node[subsize] at (1.85,3.84) {$s=5$};
+\node[subsize] at (1.85,2.66) {$s=4$};
+\node[subsize] at (4.55,3.84) {$s=3$};
+\node[subsize] at (4.55,2.66) {$s=2$};
+\draw[ink!60,line width=.4pt] (0.12,.67) -- (0.12,.55) -- (4.08,.55) -- (4.08,.67);
+\node at (2.10,.19) {$j=3,\;s=1$};
+
+% The spine runs to the right, with each tournament below its spine node.
+\node at (6.59,4.53) {$j=1$};
+\node at (8.36,4.53) {$j=2$};
+\node at (11.87,4.53) {$j=3$};
+\node[pathnode] (h1) at (6.59,3.84) {$1$};
+\node[pathnode] (h2) at (8.36,3.84) {$2$};
+\node[pathnode] (h3) at (11.87,3.84) {$4$};
+\node[pathnode] (a1) at (6.59,2.95) {$1$};
+\node[pathnode] (a2) at (8.36,2.95) {$2$};
+\node[selected] (v1) at (6.59,2.06) {$1$};
+\node[selected] (v2) at (8.36,2.06) {$2$};
+\node[selected] (v3) at (6.59,1.17) {$3$};
+\node[key] (v5) at (8.36,1.17) {$5$};
+\node[pathnode] (t) at (11.87,2.95) {$4$};
+\node[pathnode] (tL) at (10.55,2.06) {$4$};
+\node[aux] (tR) at (13.19,2.06) {$7$};
+\node[pathnode] (a4) at (9.89,1.17) {$4$};
+\node[aux] (a6) at (11.21,1.17) {$6$};
+\node[aux] (a7) at (12.53,1.17) {$7$};
+\node[aux] (a8) at (13.85,1.17) {$8$};
+\node[selected] (v4) at (9.89,.28) {$4$};
+\node[key] (v6) at (11.21,.28) {$6$};
+\node[key] (v7) at (12.53,.28) {$7$};
+\node[key] (v8) at (13.85,.28) {$8$};
+\draw[hitpath] (h1) -- (h2) (h2) -- (h3)
+  (h1) -- (a1) (h2) -- (a2) (h3) -- (t) (t) -- (tL) (tL) -- (a4);
+\draw[edgeplain] (a1) -- (v1) (v1) -- (v3) (a2) -- (v2) (v2) -- (v5)
+  (t) -- (tR) (tL) -- (a6) (tR) -- (a7) (tR) -- (a8)
+  (a4) -- (v4) (a6) -- (v6) (a7) -- (v7) (a8) -- (v8);
+\end{tikzpicture}
+\caption{The first $b=4$ real keys are solid circles.
+Deleting the dashed edges in (a) leaves six chains.
+In (b) the top row is the spine, and each square shows a subtree minimum.
+The paths from the three hit slots to the root contain $U=8$ distinct
+squares (bold), placing the real key $4$ at heap rank $\kappa=12$.}
+\label{fig:heap}
+\end{figure}
+
+\subsection{The selection primitive}\label{sec:primitive}
+We use the exact binary heap selection theorem of Kaplan, Kozma, Zamir and
+Zwick~\cite[Theorem~3]{kkzz}. Given a binary heap $\mathsf{heap}$ with constant-time
+child access, $\textsc{HeapSelect}(\mathsf{heap},k)$ returns the $k$ smallest nodes
+as an unordered set in $O(k)$ time. We give the finite-tree details since the
+tree here is reused across calls.
+
+Start an empty soft sequence heap with error parameter $1/4$ and insert the root.
+The heap may raise an item's key, at which point the item is called
+\emph{corrupt}. Keys never decrease. Brodal's \mbox{\textsc{Extract-Min}}
+\cite[Section~1.1, p.~2 of the arXiv version]{brodal} removes an item
+whose key is minimum at the start of the operation. Only then may it corrupt
+further items. Its returned list contains exactly the items entering
+the corrupt state for the first time, excluding later key increases.
+Insertion introduces no corruption.
+This matches the order in \cite[Section~2, p.~4 of the arXiv version]{kkzz}.
+By \cite[Theorem~1 of the arXiv version]{brodal}, both operations have constant
+amortized cost for this parameter, plus the time to read the reports.
+After $N$ insertions at most $N/4$ items still present are corrupt.
+
+The original tree remains read-only throughout the call. For each inserted
+item, keep a pointer to the node, its original key and a bit indicating whether
+it has been expanded. Discard these records at the end of the call. There is
+no scan of the tree to initialize or clear these bits.
+
+Extract $k-1$ times. Expand the extracted node if it has not yet been expanded,
+and expand every newly corrupted node. Expansion inserts the existing children.
+Finally use deterministic linear selection~\cite{bfprt} on \emph{all} nodes ever inserted,
+using their original strict order, to return the smallest $k$.
+
+Fix any node $x$ that was never inserted. At the start of each extraction
+and after the final expansions, the first unexpanded ancestor of $x$ on
+the path from the root has been inserted, is still present and is
+uncorrupted. Indeed, its parent, if any, has expanded. Removing or corrupting
+the ancestor would have expanded it as well. Thus the extracted item's
+original key is at most its current key, which is at most that ancestor's
+key, strictly below the key of $x$. At termination
+such an ancestor remains, so an unseen $x$ has at least $k$ smaller nodes. The heap
+cannot empty too early for $k$ at most the tree size, since an unseen node would
+have a present ancestor. If $c_{\rm bad}$ corrupt nodes remain at the end, the number of
+expansions is exactly $k-1+c_{\rm bad}$. Thus $N\le1+2(k-1+c_{\rm bad})$ and $c_{\rm bad}\le N/4$ imply
+$N\le4k-2$. Each inserted item is reported as newly corrupt at most
+once, so reading the reports also takes $O(k)$ time. Starting empty,
+the $O(k)$ operations and report visits take $O(k)$ total time and
+can initialize only $O(k)$ words. Allocate records locally and release
+them at the end of the call in the same bound.
+
+\subsection{Extracting a batch and repairing the heap}\label{sec:repair}
+Suppose the next batch has size $b$. A chain is \emph{hit} if it contributes a vertex.
+Let $U$ count the distinct auxiliary nodes on the paths from the hit slots to the
+root, endpoints included. In the total order of heap nodes, the rank of the
+$b$th real node is
+\begin{equation}\label{eq:heaprank}
+ \kappa=b+U .
+\end{equation}
+Indeed, an auxiliary minimum is at most that key precisely when its subtree contains
+one of the $b$ real vertices. All copies precede their real node in a tie.
+
+Since $U$ is unknown, Algorithm~\ref{alg:batches} doubles the request size
+up to $N_{\rm heap}$, the number of remaining vertices plus the fixed auxiliary
+count. Each trial uses a fresh soft heap on the same read-only tree
+(Section~\ref{sec:primitive}).
+
+\par\medskip\noindent
+\begingroup
+\setlength{\fboxsep}{6pt}%
+\fcolorbox{ink!65}{white}{%
+\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+\small
+\refstepcounter{algorithm}\label{alg:batches}%
+\textbf{\color{ink}Algorithm~\thealgorithm\enspace Reporting successive batches in a rooted forest}
+\setlength{\topsep}{3pt}%
+\begin{tabbing}
+\hspace{1.4em}\=\hspace{1.4em}\=\hspace{1.4em}\=\kill
+Compute $s(v)$ in postorder, assign levels $j(v)$ and form the chains.\\
+Build $\mathsf{heap}$ with permanent slots, level tournaments and the spine. Compute all minima.\\
+Set $N_{\rm heap}\gets n+2\sum_j g_j$. Clear all marks and zero all slot counts.\\[2pt]
+\textbf{for each} batch size $b$ read in sequence \textbf{do}\\
+\> Set $k\gets b$ and start an empty list $\mathcal L$ of hit slots.\\
+\> \textbf{loop}\\
+\>\> $\mathcal X\gets$ the real nodes in $\textsc{HeapSelect}(\mathsf{heap},k)$\\
+\>\> \textbf{if} $|\mathcal X|\ge b$ \textbf{then break}\\
+\>\> $k\gets\min\{2k,N_{\rm heap}\}$\\
+\> Use deterministic linear selection to find the $b$ smallest keys in $\mathcal X$. Output their labels.\\
+\> Count the selected vertices per slot, appending each slot to $\mathcal L$ on its first hit.\\
+\> \textbf{for each} slot in $\mathcal L$ \textbf{do}\\
+\>\> Advance its chain head by its count and reset its count to zero.\\
+\>\> Mark the path from the slot to the root, stopping at the first marked node.\\
+\> From the root, visit only marked nodes. Recompute minima and clear marks in postorder.\\
+\> $N_{\rm heap}\gets N_{\rm heap}-b$
+\end{tabbing}
+\end{minipage}}%
+\endgroup
+\par\medskip\noindent
+A trial succeeds exactly when $k\ge\kappa$. The unsuccessful request sizes
+sum to less than $2\kappa$, and the final size is less than $2\kappa$. The search
+may visit nodes outside the prefix of length $\kappa$. Equation~\eqref{eq:heaprank}
+bounds the request sizes, which in turn bound the time.
+
+The selected vertices of each hit chain form a prefix, so its count suffices
+to advance the chain head. Only the $U$ marked nodes can change their minima.
+Each upward walk tests at most one previously marked node. Thus the repair
+costs $O(b+U)$, including the work to reset the counts and marks.
+
+\step{Bounding the path union}
+Put $\gamma=\lfloor\log b\rfloor$, let $c_j$ be the number of real vertices taken at level $j$,
+and set $\Delta=\sum_{j>\gamma}c_j(j-\gamma)$. There are at most $b$ hit slots. The last hit
+level has index at most $\gamma+\Delta$, so at most $\gamma+1+\Delta$ spine nodes are hit.
+Levels $j\le\gamma$ have fewer than $2^{\gamma+1}$ tournament internal nodes in all.
+For $j>\gamma$, nodes at tournament depth less than $2\gamma-j$ total at most
+$\sum_{j>\gamma}2^{2\gamma-j}=2^\gamma$. Each hit path has at most
+$j-\max(0,2\gamma-j)\le2(j-\gamma)$ other internal nodes at that level. Hence $U=O(b+\Delta)$.
+For each contributing vertex $v$ at $j>\gamma$,
+$j-\gamma\le 2+\lgp(n/(b\,s(v)))$. Summing over batches gives $O(n+D(\pi))$ time.
+The heap and the largest temporary selection use $O(n)$ words.
+This proves Proposition~\ref{prop:algorithm}.
+
+\section{Local bounds along a linear extension}\label{sec:split}
+For the counting argument we use the original forest, including all
+edges between chains. The task is to convert a large
+value of $D$ into a large family of distinct outputs. Fix $\pi$ throughout the analysis.
+A \emph{filter} contains all descendants of its vertices, and an \emph{ideal} contains
+all ancestors. On a rank interval $I$ both terms refer to its induced order.
+We always measure $s(v)$ in $T$ and $b_i$ in the original composition.
+If $I$ starts at rank $\ell$, then $b_t$ for a local position $t$ in $I$
+denotes the original batch size at global rank $\ell+t-1$.
+
+\subsection{Counting inside an interval}
+For a rank interval $I$, let $M_I$ have the meaning in
+Section~\ref{sec:interval}. In particular, the sum of the logarithms
+over any disjoint family of intervals is at most $\log M$ by~\eqref{eq:local}.
+When applying that inequality inside a single interval, the right-hand
+side is the logarithm of the local count for the containing interval.
+
+A second rule concerns a family of orders determined by the labels at fixed ranks
+$S\subseteq I$. For a fixed local output there are at most $\prod_{i\in S} b_i$
+such orders. Each observed rank can only carry a label from its own batch.
+
+\subsection{A scale for each interval}
+We shall match each of several vertices to a rank at or after its own. This direction is
+useful because a vertex can be delayed together with its descendants.
+The following discrete minimization gives two matchings with complementary
+size guarantees. It is used solely for the analysis.
+Write $x^+=\max\{0,x\}$. For this argument we round the two logarithms
+in opposite directions to define $k_i=\lfloor\log(n/s_i)\rfloor$ and
+$\beta_i=\lceil\log b_i\rceil$.
+Among nondecreasing integer sequences $\omega_1,\ldots,\omega_n$ minimize
+\[
+ \sum_i \big((k_i-\omega_i)^++(\omega_i-\beta_i)^+\big).
+\]
+Clipping to $[0,\lceil\log n\rceil]$ never increases this objective. Choose a bounded
+minimizer and split it into maximal constant intervals. Their values $a$ increase
+strictly. In an interval with value $a$, decreasing a prefix $I_{\rm pre}$ by one or increasing a
+suffix $I_{\rm suf}$ by one is feasible in the original unbounded problem. The nonnegative
+changes in the objective give
+\begin{equation}\label{eq:match}
+\begin{aligned}
+ \#\{i\in I_{\rm pre}:k_i\ge a\}&\ge \#\{i\in I_{\rm pre}:\beta_i<a\},\\
+ \#\{i\in I_{\rm suf}:k_i>a\}&\le \#\{i\in I_{\rm suf}:\beta_i\le a\}.
+\end{aligned}
+\end{equation}
+
+The prefix test gives enough early vertices for the specified ranks.
+The suffix test gives enough late ranks for the specified vertices. We use them
+independently. In each case we can choose distinct pairs of a vertex $x$
+and a rank $t$ with $\operatorname{pos}_\pi(x)\le t$. Scan the required
+ranks from left to right in the first case and the required vertices from
+right to left in the second.
+
+Write $\lambda=2^a$, $F=\{v_i:i\in I,\ k_i>a\}$ and $S=\{i\in I:\beta_i<a\}$.
+Let $f_I=|F|$ and $r_I=|S|$. Define
+\[
+ A_I=\sum_{v\in F}\log\frac n{\lambda\,s(v)},\qquad
+ L_I=\sum_{i\in S}\log\frac{\lambda}{b_i}.
+\]
+On this interval $A_I$ bounds the sum of $(k_i-a)^+$ and $L_I$ bounds that of
+$(a-\beta_i)^+$. Rounding loses at most two per term in~\eqref{eq:D}, since
+$\lgp(n/(s_i b_i))\le2+(k_i-a)^++(a-\beta_i)^+$. Thus
+\begin{equation}\label{eq:forestsplitting}
+ D(\pi)\le 2n+\sum_I(A_I+L_I).
+\end{equation}
+
+\subsection{Counting choices at ranks in small batches}\label{sec:low}
+The prefix inequality in~\eqref{eq:match} ensures that enough vertices with
+$s(v)\le n/\lambda$ have appeared by the ranks in $S$. We state the counting argument
+for a general interval, so that it will also apply to a different extension later.
+We use the convention $0\log(n/0)=0$.
+
+\begin{lemma}[Specified ranks]\label{lem:low}
+Let $F_0$ be a filter in an interval $I$ and $\sigma>0$ an upper bound on
+$s(v)$ for $v\in F_0$. Fix ranks $t_1<\cdots<t_r$ in $I$. Suppose there is a linear extension of
+the induced order on $I$ in which at least $j$ vertices of $F_0$ appear by
+rank $t_j$ for every $1\le j\le r$. Then
+\begin{equation}\label{eq:low}
+ \sum_{j=1}^r\log\frac{n}{\sigma\,b_{t_j}}
+ \le 2\log M_I + r\log(n/r)+(2+\log e)r.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The claim is immediate for $r=0$. For $r>0$, number positions locally
+in $I$, retaining the original batch sizes. Use the extension in the
+hypothesis as the reference order.
+One might try to choose a vertex of $F_0$ at every specified rank.
+Consider a chain $u_1<\cdots<u_r$ where $u_i$ has an extra leaf $y_i$.
+In the extension $u_1,y_1,\ldots,u_r,y_r$, take the leaves as $F_0$ and
+$t_j=2j$. Filling every even rank with a leaf forces $y_j$ at step $j$.
+To leave choices open, we use only alternate specified ranks in each
+of two constructions.
+
+In the first, mark the ranks $t_j$ with odd $j$.
+In the second, mark those with even $j$. In either construction let $Y$ be the
+complement of $F_0$ in $I$.
+
+At an unmarked rank take the next unused vertex of $Y$ in reference order if one
+remains. This is legal because $Y$ is an ideal. Otherwise take the first available
+minimal vertex by a fixed rule. At a marked rank take \emph{any} currently available
+minimal vertex belonging to $F_0$.
+
+Consider a marked $t_j$ with $Y$ still nonempty. At most $\lfloor j/2\rfloor$
+earlier ranks were marked, so the number of vertices already taken from $Y$ is at
+least $t_j-1-\lfloor j/2\rfloor\ge t_j-j$. This covers all vertices of $Y$ through
+$t_j$ in the reference order. Of the first $j$ vertices of $F_0$ in that order,
+at least $\lceil j/2\rceil\ge1$ are unused. For each one, all predecessors
+in $Y$ have already been taken. Tracing back through unused ancestors
+stays within these $j$ vertices and reaches an available minimal vertex
+in $F_0$. Each such vertex covers at most $\sigma$ of them, giving at
+least $j/(2\sigma)$ choices.
+
+If $Y$ is exhausted, at least $r-j+1\ge1$ vertices remain, all in $F_0$.
+Their minimal vertices give at least $(r-j+1)/\sigma$ choices.
+Thus every marked step has a legal choice. Writing
+$\eta_j=\min(j,r-j+1)$, the number of choices is at least
+$\max\{1,\eta_j/(2\sigma)\}$ for every history. Unmarked steps are
+deterministic. Multiplying the bounds $\eta_j/(2\sigma)$ and applying
+the second counting rule to each construction gives
+\[
+ 2\log M_I\ge\sum_{j=1}^r\log\frac{\eta_j}{2\sigma\,b_{t_j}}.
+\]
+Since $\binom{r}{\lfloor r/2\rfloor}\le 2^r$, we have
+\[
+ \prod_{j=1}^r \eta_j
+ =\lfloor r/2\rfloor!\,\lceil r/2\rceil!
+ \ge r!/2^r .
+\]
+Rearranging the counting bound and using $\log(r!)\ge r\log r-r\log e$ gives
+\[
+\begin{aligned}
+ \sum_{j=1}^r\log\frac{n}{\sigma\,b_{t_j}}
+ &\le 2\log M_I+r\log(2n)-\sum_{j=1}^r\log \eta_j\\
+ &\le 2\log M_I+r\log(2n)+r-\log(r!)\\
+ &\le 2\log M_I+r\log(n/r)+(2+\log e)r .
+\end{aligned}\qedhere
+\]
+\end{proof}
+
+Apply the lemma with $F_0=\{v_i:i\in I,\ k_i\ge a\}$, $\sigma=n/\lambda$ and ranks $S$.
+The filter property follows from decreasing subtree sizes along paths. This yields
+$L_I\le 2\log M_I+r_I\log(n/r_I)+O(r_I)$.
+
+\subsection{Counting orders of small subtrees}\label{sec:high}
+The suffix inequality in~\eqref{eq:match} lets us delay vertices of a filter
+until they occupy ranks in small batches. We first state the bound for
+any filter admitting such an assignment.
+
+\begin{lemma}[Small subtrees]\label{lem:high}
+Let $I$ be a rank interval of a linear extension of $T$. Number its ranks
+locally from $1$ to $|I|$, and let $b_t$ be the full size of the original
+batch containing local rank $t$. Let $M_I$ count distinct local batch
+outputs over all legal rearrangements of the vertices in $I$.
+Let $F$ be a filter of size $f$ in the induced order on $I$, occupying
+local positions $\xi_1<\cdots<\xi_f$. Suppose that for some $\lambda\ge1$
+there are local ranks $t_1<\cdots<t_f$ with $\xi_i\le t_i$ and
+$b_{t_i}\le\lambda$ for every $1\le i\le f$. Then, with subtree sizes
+measured in $T$,
+\begin{equation}\label{eq:high}
+ \sum_{v\in F}\log\frac{n}{\lambda\,s(v)}
+ \le 8\log M_I+f\log(n/f)+O(f).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The claim is immediate for $f=0$. Assume $f>0$.
+
+\step{Aligning the ranks}
+Place the vertices of $F$ at the ranks $t_i$ in order. Fill all other ranks in order
+from the complement of $F$. The complement is an ideal. Before the $i$th vertex
+of $F$ the new order contains $t_i-i\ge \xi_i-i$ vertices of the complement, including
+all its predecessors there. Its predecessors in $F$ retain their order. Use this legal
+extension as the reference for the rest of the proof.
+
+\step{Pairs of consecutive blocks}
+Let $\rho(x)$ be the position of $x$ when reading $F$ backwards, starting
+at $1$. For each power of two $1\le d\le f$ define
+\[
+ P_d=\{x\in F:d\le\rho(x)<2d\}.
+\]
+Thus $P_1$ consists of the last vertex alone. For $d\ge2$, pair $P_d$
+with the next block $P_{d/2}$ in the aligned order. The first block
+may be truncated at $f$ and has at most $d$ vertices. The second has
+exactly $d/2$. Let $J_d$ run from the first vertex of $P_d$ to the last
+of $P_{d/2}$, including all intervening vertices outside $F$. Its matched
+ranks hold exactly $P_d\cup P_{d/2}$. For example, when $f=11$ the
+reverse indices at the matched ranks appear in the following order.
+\begin{center}
+\begin{tabular}{@{}c@{\qquad}c@{\qquad}c@{\qquad}c@{}}
+\toprule
+$11,\ 10,\ 9,\ 8$ & $7,\ 6,\ 5,\ 4$ & $3,\ 2$ & $1$\\
+\midrule
+$P_8$ & $P_4$ & $P_2$ & $P_1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The intervals $J_d$ with $\log d$ of a fixed parity are disjoint, since $J_d$ uses
+reverse indices in $[d/2,2d)$ and $J_{4d}$ uses only indices at least $2d$. The sets of vertices defining $M_{J_d}$ are fixed in the aligned extension.
+Applying~\eqref{eq:local} inside $I$ for each parity yields
+\begin{equation}\label{eq:parity}
+ \sum_{\substack{2\le d\le f\\d\text{ dyadic}}}\log M_{J_d}\le 2\log M_I.
+\end{equation}
+
+\step{Moving whole subtrees}
+Fix a power of two $d$ with $2\le d\le f$. Mark each $v\in P_d$ with
+$s(v)\le d/(8\lambda)$. Every unmarked vertex in $P_d$ contributes at most $3$ to the local sum of $\lgp(d/(\lambda\,s(v)))$.
+Take the marked vertices and all their descendants within $J_d$. This filter lies
+in $P_d\cup P_{d/2}$ because $F$ is a filter. Its minimal roots are marked. The subtrees
+at these roots are disjoint, each of size at most $d/8$ and together of size at most
+$3d/2$. All their vertices still satisfy $s(v)\le d/(8\lambda)$.
+
+Group the subtrees, without splitting any, into at most four groups of size at most
+$d/2$. Start a new group whenever the next subtree does not fit. Every group
+before the last then has more than $3d/8$ vertices. Five groups would exceed the
+total size bound.
+
+Fix one group $G$ with $m>0$ vertices. Put any linear extension of $G$ into the
+last $m$ \emph{matched ranks} of $J_d$. These ranks were occupied by vertices of
+$P_{d/2}$. Fill the other ranks from $J_d\setminus G$ in reference order. Two facts prove legality.
+\begin{itemize}
+\item $G$ is a filter. Every prefix now contains at most as many vertices of $G$ as
+before, since $G$ originally occupied some $m$ matched ranks. Consequently each
+vertex of its complementary ideal moves earlier or stays put.
+\item Every predecessor in $J_d$ outside $G$ of a vertex in $G$ is an ancestor of
+its component root. This uses the unique ancestor path in a forest. Those roots
+were in $P_d$, so all these predecessors occur before the first new rank of $G$.
+\end{itemize}
+
+\step{Projecting onto batches}
+A forest with $m$ vertices and internal subtree sizes $s_G(v)$ has
+$m!/\prod_v s_G(v)$ linear extensions. To see this, interleave component orders
+with the multinomial coefficient for their sizes. In a single tree the root must come
+first, and induction on the remaining forest gives the formula since the root's
+factor is the tree size.
+
+Here $s_G(v)\le s(v)$. Only the $m$ chosen ranks vary, each in a batch of size at
+most $\lambda$. Thus $M_{J_d}\lambda^m\ge m!/\prod_{v\in G}s(v)$, or
+\[
+ \sum_{v\in G}\log\frac{d}{\lambda\,s(v)}
+ \le \log M_{J_d}+m\log(d/m)+m\log e .
+\]
+Every summand on the left is nonnegative, so we can drop the ones in $P_{d/2}$.
+The last two terms are $O(d)$. Apply this inequality to each group separately,
+without assuming their rearrangements can coexist. Restoring the unmarked
+vertices costs at most $3d$, giving
+\begin{equation}\label{eq:subtrees}
+ \sum_{v\in P_d}\lgp\frac{d}{\lambda\,s(v)}\le 4\log M_{J_d}+O(d).
+\end{equation}
+
+\step{Returning to the global scale}
+The local cost for $P_1$ is zero since $\lambda\,s(v)\ge1$. Each $v\in F$
+of reverse index $j$ belongs to $P_{d(j)}$ for $d(j)=2^{\lfloor\log j\rfloor}$.
+Its contribution satisfies
+\[
+ \log\frac{n}{\lambda\,s(v)}
+ \le \lgp\frac{d(j)}{\lambda\,s(v)}+\log\frac{n}{d(j)} .
+\]
+Since $d(j)>j/2$, the sum of the second terms satisfies
+\[
+ \sum_{j=1}^{f}\log\frac{n}{d(j)}
+ \le f\log(2n)-\log(f!)\le f\log(n/f)+O(f).
+\]
+Summing~\eqref{eq:subtrees} with~\eqref{eq:parity} and
+$\sum_{d\le f,\ d\text{ dyadic}}d\le2f$ bounds the first terms by
+$8\log M_I+O(f)$. This proves~\eqref{eq:high}.
+\end{proof}
+
+To bound $A_I$, take $\lambda=2^a$ and $F=\{v_i:i\in I,\ k_i>a\}$.
+Subtree sizes decrease along paths, so $F$ is a filter. Process its vertices
+from right to left, assigning each the rightmost unused rank $i\in I$ with
+$\beta_i\le a$. By~\eqref{eq:match}, the suffix starting at each vertex
+contains enough eligible ranks for it and every later vertex of $F$.
+Thus each assignment is at or after the vertex's position, and the
+assigned ranks increase in the order of $F$. Each has batch size at
+most $\lambda$. Applying Lemma~\ref{lem:high} gives
+$A_I\le 8\log M_I+f_I\log(n/f_I)+O(f_I)$.
+
+\section{Controlling the loss across scales}\label{sec:entropy}
+The estimates for $A_I$ and $L_I$ leave two sums of the form
+$\sum_j m_j\log(n/m_j)$. Each sum comes from a matching in which a vertex
+appears no later than its assigned rank. This order constraint allows us to
+compare \emph{different} scales using the same total output count $M$.
+
+\begin{lemma}[Entropy of a matching]\label{lem:entropy}
+Fix a linear extension $\pi$. Take a collection of pairs $(x,t)$ with
+distinct vertices $x$ and distinct ranks $t$. Give each pair a nonnegative
+integer index $j$ satisfying
+\[
+ \operatorname{pos}_\pi(x)\le t,\qquad
+ s(x)\le n2^{-j},\qquad b_t\le 2^j .
+\]
+Let $m_j$ count pairs of index $j$. For $Z=1+(\log M)/n$,
+\begin{equation}\label{eq:entropy}
+ \sum_{j:m_j>0}m_j\log(n/m_j)\ \le\ n\log Z+O(n).
+\end{equation}
+\end{lemma}
+
+\paragraph{Proof idea.}
+Partition the ranks into windows of width $w$. In each window, sort
+the pairs assigned to it by index and trim both ends of the list.
+A wide spread among the surviving indices forces $M$ to be large.
+The pairs trimmed at the low end supply ranks in short batches,
+and those at the high end supply vertices with small subtrees. To apply
+Lemma~\ref{lem:low}, we bring many of these vertices ahead of the
+window by delaying one of two groups of whole subtrees. Each group
+must contain at least $w$ earlier vertices. We reserve $3w$ of them.
+Since each subtree contributes at most $w$, the first group takes
+fewer than $2w$ when it reaches the threshold, leaving at least $w$
+for the second. Varying the amount trimmed then bounds the entropy.
+
+\begin{proof}
+We first show that for any $0<\delta\le 1/4$ there is a set of indices
+$K_\delta$ such that
+\begin{equation}\label{eq:concentration}
+ |K_\delta|=O(\delta^{-3}Z),\qquad
+ \sum_{j\notin K_\delta}m_j\le 4\delta n .
+\end{equation}
+
+\step{A reserve of vertices}
+If $\delta^2 n<4$, keep all indices of positive mass. There are at most
+$n<4\delta^{-2}$ of them, so~\eqref{eq:concentration} holds.
+Otherwise set
+\[
+ w=\lfloor\delta n\rfloor,\qquad
+ q_0=\lfloor\delta^2 n/4\rfloor,\qquad
+ j_0=\lceil\log(1/\delta)\rceil.
+\]
+Keep all indices $j<j_0$ and put their pairs aside. Order the remaining
+pairs by the positions of their vertices in $\pi$. If there are fewer
+than $3w$ such pairs, we can discard them all and stop. We keep at most
+$j_0$ indices and lose fewer than $3w\le 3\delta n$ pairs.
+Otherwise take the first $3w$ vertices as a reserve $E$ and remove their
+pairs from consideration.
+Each vertex of $E$ has subtree size at most $n2^{-j_0}\le\delta n$.
+Every vertex in a pair still under consideration comes after all of $E$.
+
+\step{Windows of ranks}
+Partition all ranks into $W=\lceil n/w\rceil$ consecutive windows of width
+$w$, with the last possibly shorter. Since $\delta n\ge4/\delta\ge16$,
+we have $w\ge 15\delta n/16$ and $W\le16/(15\delta)+1\le 2/\delta$.
+In each window, list the remaining pairs whose assigned
+ranks are in it and sort this list by index $j$. Trim the first and last
+$q_0$ pairs, emptying the list if its length is at most $2q_0$. Keep all
+indices represented in the middle of any list. This defines $K_\delta$.
+An index that survives anywhere keeps its full mass. Only pairs in
+the reserve or at the trimmed ends can belong to discarded indices. Thus
+\[
+ \sum_{j\notin K_\delta}m_j
+ \le 3w+2q_0W
+ \le 3\delta n+2(\delta^2n/4)(2/\delta)=4\delta n .
+\]
+
+\step{Comparing two scales}
+Fix a window with at least two distinct indices in its middle list.
+Let $j_{-}<j_{+}$ be the smallest and largest of these indices.
+The first $q_0$ trimmed pairs have ranks in batches
+of size at most $2^{j_{-}}$. The last $q_0$ trimmed pairs supply a set $Q$ of
+$q_0$ vertices with subtree sizes at most $n2^{-j_{+}}$. Every vertex of $Q$
+occurs no later than the right end of the window by the matching condition.
+Some might already occur before the window.
+
+Consider the filter $\{x:s(x)\le n2^{-j_0}\}$ in $T$. It contains $E$ and
+is a union of disjoint whole subtrees, each of size at most $w$ since sizes
+are integers. Take subtrees until they first cover at least $w$ vertices
+of $E$. They cover fewer than $2w$ such vertices. The remaining subtrees
+therefore also cover at least $w$ vertices of $E$. Of these two groups,
+take one, $G$, containing at most $q_0/2$ vertices of $Q$.
+
+Move $G$ to the end of $\pi$ while preserving the orders within $G$ and
+its complement. This gives a linear extension because $G$ is a filter.
+Choose a set $Q'\subseteq Q\setminus G$ of $h=\lceil q_0/2\rceil$ vertices.
+Each moves earlier by at least $w$ ranks, since every vertex in $G\cap E$
+preceded it. A window starting at $\ell$ ends no later than $\ell+w-1$,
+so the new ranks are at most $\ell-1$, even for a short last window.
+Figure~\ref{fig:shift} illustrates this shift.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,text=ink,
+    bar/.style={draw=ink!68,fill=white,line width=.45pt},
+    delayed/.style={draw=ink!72,fill=ink!25,line width=.45pt},
+    point/.style={circle,inner sep=0pt,minimum size=5pt,draw=accent!85!black,fill=accent},
+    guide/.style={draw=ink!55,dash pattern=on 2pt off 2pt,line width=.45pt}]
+  % Horizontal position denotes rank. Both rows use the same coordinates.
+  \fill[ink!5] (5.30,.66) rectangle (8.30,-2.17);
+  \draw[ink!75] (5.30,.64) -- (5.30,.73) -- (8.30,.73) -- (8.30,.64);
+  \node[above] at (6.80,.73) {Window of width $w$};
+  \foreach \y/\name in {0/Before,-1.55/After}{
+    \node[anchor=east] at (-.30,\y) {\name};
+    \draw[bar] (-.18,\y-.19) rectangle (12.60,\y+.19);
+    % Break the rank axis to omit the common prefix.
+    \fill[white] (-.05,\y-.23) -- (.10,\y-.23)
+      -- (.24,\y+.23) -- (.09,\y+.23) -- cycle;
+    \draw[ink!68,line width=.45pt] (-.05,\y-.23) -- (.09,\y+.23)
+      (.10,\y-.23) -- (.24,\y+.23);
+    % The same three rank markers appear in both rows.
+    \foreach \x in {5.68,6.02,6.36}{
+      \draw[ink,line width=.85pt] (\x,\y-.19) -- (\x,\y+.19);
+    }
+  }
+  \foreach \x in {5.30,8.30}
+    \draw[guide] (\x,.64) -- (\x,-2.17);
+  \node at (6.02,.43) {$\Gamma$};
+  \node at (6.02,-1.99) {$\Gamma$};
+  % The highlighted reserve pieces have total length 3.50.
+  \foreach \a/\b in {.40/1.20,1.60/2.65,3.05/3.90,4.20/5.00,10.10/10.60}
+    \draw[delayed] (\a,-.19) rectangle (\b,.19);
+  \node at (2.70,.43) {$E\cap G$};
+  \draw[delayed] (8.60,-1.74) rectangle (12.60,-1.36);
+  \node at (10.60,-1.99) {Delayed group $G$};
+  \foreach \x in {7.02,7.46,7.90}{
+    \node[point] at (\x,0) {};
+    \node[point] at (\x-3.50,-1.55) {};
+  }
+  \node[text=accent] at (7.46,.43) {$Q'$};
+  \node[text=accent] at (3.96,-1.99) {$Q'$};
+  \draw[accent!80,densely dotted] (7.46,-.27) -- (7.46,-.78)
+                                    (3.96,-.78) -- (3.96,-1.28);
+  \draw[accent,->,line width=.85pt] (7.46,-.78) -- (3.96,-.78)
+    node[midway,fill=white,inner sep=2pt,text=accent] {$\ge w\text{ ranks}$};
+\end{tikzpicture}
+\caption{Delaying whole subtrees (schematic).
+Moving $G$ (gray, $|E\cap G|\ge w$) to the end shifts the $h$ vertices
+of $Q'\subseteq Q\setminus G$ (dots, subtree size at most $n2^{-j_{+}}$)
+before the window. The $h$ ranks in $\Gamma$ (ticks, batch size at
+most $2^{j_{-}}$) stay fixed.}
+\label{fig:shift}
+\end{figure}
+
+Choose a set $\Gamma$ of $h$ ranks from the first $q_0$ trimmed pairs. Their
+batch sizes depend only on $\bb$. Apply Lemma~\ref{lem:low} to the new
+extension of the entire forest, with these specified ranks and the filter
+$\{x:s(x)\le \sigma\}$ for $\sigma=n2^{-j_{+}}$. All $h$ vertices of $Q'$
+are in this filter and precede every rank in $\Gamma$.
+Since $\sigma b_t\le n2^{j_{-}-j_{+}}$ at each such rank,
+\[
+ h(j_{+}-j_{-})\le \sum_{t\in\Gamma}\log\frac{n}{\sigma\,b_t}
+ \le 2\log M+h\log(n/h)+(2+\log e)h .
+\]
+Since $\delta^2 n/4\ge1$, rounding down loses at most a factor of two.
+Thus $q_0\ge\delta^2 n/8$ and $h\ge q_0/2\ge\delta^2 n/16$. Dividing by
+$h$ gives
+\[
+\begin{aligned}
+ j_{+}-j_{-} &\le \frac{2\log M}{h}+\log(n/h)+2+\log e\\
+     &\le \frac{32\log M}{\delta^2 n}+\log(16/\delta^2)+2+\log e .
+\end{aligned}
+\]
+The number of distinct indices in the middle of this list is at most
+$j_{+}-j_{-}+1=O(\delta^{-2}Z)$, since $\log(16/\delta^2)=O(\delta^{-2})$ and
+$Z=1+(\log M)/n$. This bound also covers a middle with zero or one index.
+
+Let $\mathcal S_\nu$ be the set of distinct indices in the middle of the list for
+window $\nu$. Each window may use its own rearrangement of the whole
+forest to bound $|\mathcal S_\nu|$. The value of $M$ is the same in every
+application of Lemma~\ref{lem:low}, since the forest and batch sizes
+are unchanged. We sum only the bounds on the sizes of the sets $\mathcal S_\nu$.
+Taking their union together with the indices below $j_0$ gives
+\[
+ |K_\delta|\le j_0+\sum_{\nu=1}^W |\mathcal S_\nu|
+ \le j_0+W\cdot O(\delta^{-2}Z)=O(\delta^{-3}Z).
+\]
+This proves~\eqref{eq:concentration} without requiring the rearrangements
+for different windows to hold simultaneously.
+
+\step{From concentration to entropy}
+Write $\mu_j=m_j/n$, omitting zeros, so that $\sum_j \mu_j\le 1$. For each
+integer $\tau\ge 0$, take $\delta=2^{-\tau/4}/4$ in~\eqref{eq:concentration}.
+Outside $K_\delta$ the total mass is at most $4\delta$. Inside
+$K_\delta$ each term below the threshold contributes less than $2^{-\tau}/Z$.
+Thus
+\[
+ \sum_{j:\mu_j<2^{-\tau}/Z} \mu_j
+ \le 4\delta+|K_\delta|\,2^{-\tau}/Z
+ \le 4\delta+O(\delta^{-3}2^{-\tau})
+ =O(2^{-\tau/4}).
+\]
+For any real $y$, its positive part is at most the number of nonnegative
+integers strictly less than $y$. With $y_j=\log(1/(Z\mu_j))$, the condition
+$\tau<y_j$ is exactly $\mu_j<2^{-\tau}/Z$. Using $\log Z\ge0$ and grouping the
+nonnegative terms by $\tau$ gives
+\[
+\begin{aligned}
+ \sum_j \mu_j\log(1/\mu_j)
+ &=(\log Z)\sum_j \mu_j+\sum_j \mu_j y_j\\
+ &\le \log Z+\sum_j \mu_j y_j^+\\
+ &\le \log Z+\sum_{\tau\ge 0}\sum_{j:\mu_j<2^{-\tau}/Z}\mu_j
+ \le \log Z+O(1),
+\end{aligned}
+\]
+since $\sum_{\tau\ge0}2^{-\tau/4}$ converges. Multiplying by $n$
+proves~\eqref{eq:entropy}.
+\end{proof}
+
+\subsection{The pointwise bound and the running time}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pointwise}]
+Index each constant interval of Section~\ref{sec:split} by its value $a$.
+Apply Lemma~\ref{lem:entropy} twice, omitting zero masses in each application.
+\begin{itemize}
+\item For mass $f_I$, pair the vertices of $F$ with their assigned ranks
+from the suffix matching of Section~\ref{sec:high}.
+\item For mass $r_I$, designate the ranks in $S$. At each such rank, take a distinct
+vertex of $F_0=\{v_i:i\in I,\ k_i\ge a\}$ that has appeared by that rank. The prefix inequality guarantees
+one is available. Only these $r_I$ vertices of $F_0$ are designated.
+\end{itemize}
+Both applications use the original extension. Every pair $(x,t)$ with
+index $a$ satisfies $s(x)\le n2^{-a}$, $b_t\le 2^a$ and
+$\operatorname{pos}_\pi(x)\le t$.
+Within each application the pairs use distinct vertices and distinct ranks.
+The designations in the two applications can overlap. By~\eqref{eq:local}, \eqref{eq:forestsplitting} and
+Lemmas~\ref{lem:low}--\ref{lem:entropy}, using $\sum_I(f_I+r_I)\le2n$, we obtain
+\[
+\begin{aligned}
+ D(\pi)&\le 10\log M+\sum_I \big[f_I\log(n/f_I)+r_I\log(n/r_I)\big]+O(n)\\
+ &\le10\log M+2n\log\big(1+(\log M)/n\big)+O(n).
+\end{aligned}
+\]
+Using $\log(1+x)\le x\log e$ for $x\ge0$ gives~\eqref{eq:target}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:forest}]
+Proposition~\ref{prop:algorithm} gives a single algorithm taking
+$O(n+D(\pi))$ time and $O(n)$ auxiliary words, with each batch size
+needed only when that batch starts. Theorem~\ref{thm:pointwise} bounds
+this time by $O(n+\log M)$ for every legal order. Conversely, a correct
+comparison tree needs at least $M$ leaves, so some input requires at
+least $\log M$ comparisons. That same input requires $n$ label writes.
+\end{proof}
+
+\section{Rank queries and the scope of the forest bound}\label{sec:consequences}
+\subsection{Reporting the label at each specified rank}\label{sec:ranks}
+The distinction between a full batch table and a list of requested labels
+affects the output cost. For the number of comparisons we can relate
+the tasks on any input order.
+
+Fix $R\subseteq [n]=\{1,\ldots,n\}$. The requested answer is the map
+$r\mapsto v_r$ on $R$, equivalently the tuple of labels in increasing
+order of the requested ranks. Let $C(P,R)$ be the minimum depth of a
+deterministic comparison tree for reporting this map, with $P,R$ fixed
+and the worst case taken over linear extensions of $P$.
+Make each rank in $R$ a singleton batch and each maximal nonempty interval
+of unrequested ranks a gap batch. Write $\bb_R$ for the resulting
+composition and $M_R=M(P,\bb_R)$. The count $M_R$ includes the membership
+of all gaps, even though the requested answer omits those labels.
+
+\begin{corollary}[Specified ranks]\label{cor:rank}
+For every $P,R$, reporting the map $r\mapsto v_r$ on $R$ and reporting the
+batches of $\bb_R$ have the same optimal worst-case deterministic comparison
+count $C(P,R)$, where $\log M_R\le C(P,R)=O(n+\log M_R)$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item On a general input DAG the map can be reported with always correct
+answers in $O(n+m+\log M_R)$ total time with probability $1-O(n^{-3})$
+for each fixed input and true order, using $O(n+m)$ working words.
+\item For a rooted forest $T$, the map can be reported deterministically in
+$O(n+\log M_R)$ time, hence in $O(n+C(T,R))$ time, using $O(n)$ auxiliary
+words.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+A leaf of a comparison tree for $\bb_R$ can be relabeled with the map
+by reading off the requested singletons. Conversely, at any reachable leaf
+of a tree reporting the map, let $Q$ be the transitive closure of $P$
+and the comparison outcomes on the path. Every linear extension of $Q$
+reaches this leaf.
+
+For each requested rank we use the topological ordering argument of
+Kaplan et al.~\cite[p.~5:2, footnote~5 (arXiv version, p.~1, footnote~1)]{kkzz}.
+Fix $r\in R$ and let $x$ be the label assigned to $r$ at this leaf.
+In a linear extension of $Q$, the earliest possible position of $x$ is
+$1+|\operatorname{Pred}_Q(x)|$ and the latest is $n-|\operatorname{Succ}_Q(x)|$,
+counting strict predecessors and successors. To attain the earliest
+position, list the predecessors in a legal order, then $x$, then the
+remaining vertices in a legal order. For the latest position, apply this
+construction to the dual order and reverse the resulting list.
+Both positions must equal $r$. Thus $x$ is comparable in $Q$ to every
+other vertex. Berendsohn~\cite[Section~1.2]{berendsohn} also observes
+that identifying a single rank determines the set of smaller keys.
+Applying this to each requested rank determines the gap of every
+unreported vertex. The leaf can therefore be relabeled with all batches
+of $\bb_R$ without additional comparisons. At least $M_R$ leaves are
+necessary. For example, requesting the middle of three incomparable
+labels gives three possible answers and six full tables. For the upper
+bound, fix $P$ and $\bb_R$ and unfold Lemma~\ref{lem:strategy} into
+a deterministic comparison tree. Its depth counts only comparisons.
+This gives no polynomial bound on the time to construct the tree.
+
+For the time bounds, mark the requested ranks in an array of length
+$n$ and construct $\bb_R$ in linear time. Apply Theorem~\ref{thm:main}
+or Theorem~\ref{thm:forest}, emitting the rank and label at each requested
+singleton and discarding gap batches. These bounds include processing
+all gap labels.
+\end{proof}
+
+The rank assignment is essential. For $n$ isolated vertices and $R=[n]$,
+the unordered union of the requested labels is fixed and takes zero
+comparisons to identify, whereas $M_R=n!$ and the map gives the full order.
+
+For forests with $\log M_R=\Omega(n)$ the comparison bounds match up to
+constants. When $\log M_R$ is smaller the distinction matters. On isolated
+vertices with $R=\{1\}$ we have $M_R=n$, yet finding the minimum takes
+$n-1$ comparisons. On a chain, $C(T,R)=0$ for every $R$. In particular,
+the time bound in part~(ii) leaves open the comparison complexity of
+uniform polynomial-time algorithms when $C(T,R)=o(n)$.
+
+\subsection{Limits of the forest estimate}\label{sec:gap}
+One might hope to strengthen Theorem~\ref{thm:pointwise} to $D(\pi)\le\log M+O(n)$.
+The following family rules out this inequality. It also forces the
+algorithm of Section~\ref{sec:repair} to perform at least $D(\pi)$
+soft-heap extractions.
+
+\begin{proposition}\label{prop:gap}
+There are rooted trees, compositions and linear extensions with
+\[
+ D(\pi)-\log M=\tfrac12 n\log\log n+O(n)
+\]
+for arbitrarily large $n$.
+\end{proposition}
+\begin{proof}
+Take an integer $z\ge 4$, put $t=2^z$ and $r=zt$, and start with a
+chain of $r$ vertices. Attach $t$ leaves at each of its positions
+$t,2t,\ldots,zt$. Thus $n=2r$. Use $z$ rounds, each with a single batch
+of size $t$ followed by $t$ singleton batches. In $\pi$, take the next
+$t$ chain vertices first in each round and then their $t$ newly available
+leaves. Every chain vertex has subtree size at least $t+1$. Since
+$t=2^z\ge 2z$, its contribution to $D$ vanishes by
+$n/((t+1)t)=2z/(t+1)<1$. Each leaf contributes $\log n$, so
+$D(\pi)=r\log n$.
+
+Permuting the new leaves independently in each round gives
+$M\ge(t!)^z$. For an upper bound, record the number of chain vertices
+in each batch. A batch of size $b$ has $b+1\le 2^b$ possible counts,
+so there are at most $2^n$ records. A record fixes all chain labels in
+each batch. If $k$ leaves occur in large batches, exactly $k$ chain
+vertices occur as singletons.
+
+Specify the singleton leaves in order, temporarily leaving the identities
+of leaves in large batches unspecified. When a singleton occurs in round $i$,
+at most $it+k$ chain vertices have appeared, releasing at most $it+k$
+leaves. Earlier rounds used at least $(i-1)t-k$ leaves in singleton batches.
+Keeping leaves already used in large batches among the candidates can
+only increase the count. Thus each singleton leaf has at most
+$(it+k)-((i-1)t-k)=t+2k$ choices. Assign each of the $k$ remaining leaves
+to one of at most $z$ large batches. This encoding gives
+\[
+ M\le 2^n\max_{0\le k\le r}(t+2k)^{r-k}z^k .
+\]
+With $x=k/r$ and $\log z\le z/2$, the logarithm of the expression
+inside the maximum, divided by $r$, satisfies
+\[
+ \log t+(1-x)\log(1+2zx)-x\log(t/z)
+ \le \log t+\log(1+2zx)-zx/2
+ \le \log t+O(1).
+\]
+The function $\log(1+2y)-y/2$ is bounded above for $y\ge0$.
+Taking $y=zx$ gives the last inequality. Together with the lower bound this gives $\log M=r\log t+O(n)$.
+The gap is $r\log(2z)+O(n)$, as claimed since $\log n=z+\log(2z)$.
+\end{proof}
+
+\paragraph{Cost of the successful trials.}
+All $r$ leaves have subtree size one, and every chain vertex has
+subtree size at least $t+1$. Thus the last level consists of $r$
+one-vertex chains. Their slots remain in one tournament even when
+empty. Recursive halving puts every slot at depth at least
+$\lfloor\log r\rfloor$, since after $d<\lfloor\log r\rfloor$ splits
+each part still has at least $\lfloor r/2^d\rfloor\ge2$ slots.
+Counting the slot and a spine node as well, the successful trial of
+size $k_{\rm last}$ for each leaf singleton makes
+\[
+ k_{\rm last}-1\ \ge\ \kappa-1=U\ \ge\ \lfloor\log r\rfloor+2\ \ge\ \log n
+\]
+extractions by~\eqref{eq:heaprank}. These trials alone therefore make at
+least $r\log n=D(\pi)$ extractions, exceeding $\log M$ by at least
+$\tfrac12 n\log\log n-O(n)$. Thus the time bound in
+Proposition~\ref{prop:algorithm} is tight up to constant factors on these orders.
+
+\paragraph{Counting the failed trials as well.}
+Put $d_*=\lceil\log\kappa\rceil$ for a leaf singleton. Since
+$N_{\rm heap}\ge\kappa$, the failed requests are exactly $2^i$ for
+$0\le i<d_*$. Including the successful trial gives
+\[
+ \sum_{i=0}^{d_*-1}(2^i-1)+(k_{\rm last}-1)
+ = 2^{d_*}+k_{\rm last}-d_*-2\ge2\kappa-d_*-2
+\]
+extractions.
+The spine and tournament each have height $O(\log n)$, so
+$d_*\le\log z+O(1)$. As $\log r=z+\log z$, this gives at least
+$2z+\log z-O(1)$ extractions per leaf, or at least
+$2\log M+\tfrac12 n\log\log n-O(n)$ in total.
+These counts concern the prescribed implementation. They imply no
+additional lower bound on comparisons between input keys.
+
+\subsection{Choosing a direction for each tree}
+A minor extension of the argument allows some components to have their
+largest key at the root.
+
+\begin{corollary}\label{cor:mixed}
+Suppose each tree is oriented either entirely away from its root or
+entirely towards its root, independently across trees. Keys increase
+along the directed edges. The bound of Theorem~\ref{thm:forest} holds
+with $M$ defined by this directed forest.
+\end{corollary}
+\begin{proof}
+Keep the original rooted subtree sizes, ignoring orientation, and build
+the same heap. The chains in an inward tree are stored from bottom to
+top, so every chain still has increasing keys. The chain count and
+path bounds use only sizes. Hence Proposition~\ref{prop:algorithm}
+continues to hold with these sizes.
+
+Fix $\pi$. Project each batch onto the outward and inward components
+separately, deleting empty intersections. For the inward components,
+reverse both the projected sequence of vertices and the sequence of
+projected batch sizes, using the reverse key order. These two instances
+now satisfy the hypotheses of Theorem~\ref{thm:pointwise}. Denote their
+parameters by $n_i,M_i,D_i$ for $i=1,2$, omitting any empty instance.
+The projected sizes are fixed by the reference order for this argument.
+Any two projected outputs can be combined in the original batches,
+undoing the reversal and interleaving the two groups within each batch.
+No relation runs between the groups. Intersecting with each group
+recovers its output, so $\prod_i M_i\le M$.
+
+Each projected batch has size at most that of its original batch.
+Changing the numerator of~\eqref{eq:D} from $n_i$ to $n$ increases
+each summand by at most $\log(n/n_i)$. It follows that
+\[
+ D(\pi)\le \sum_i \bigl(D_i+n_i\log(n/n_i)\bigr)
+ \le \sum_i D_i+n = O(n+\log M),
+\]
+by Theorem~\ref{thm:pointwise} on both projections and the binary entropy bound.
+The lower bound is unchanged.
+\end{proof}
+
+\section{Open questions}\label{sec:questions}
+Theorem~\ref{thm:main} leaves open a deterministic $O(n+m+\log M)$
+total time bound on arbitrary comparison DAGs. The forest algorithm
+can determine all its chains from the input edges. Its counting proof,
+however, moves groups of subtrees that may overlap in a more general
+order. A different way to share search information, or a deterministic
+alternative to sampling and comparison graph compression, could avoid
+that obstruction.
+
+Even for rooted forests, can a uniform polynomial-time algorithm
+report the explicit batches using $\log M+o(\log M)+O(n)$ comparisons?
+Proposition~\ref{prop:gap} limits the precision of one particular
+pointwise estimate. It leaves the comparison question open. A related
+question for specified ranks is whether a uniform polynomial-time
+algorithm can achieve $O(C(T,R))$ comparisons even when $C(T,R)=o(n)$.
+
+\appendix
+\section{Compressing a comparison graph}\label{sec:compress}
+We prove Theorem~\ref{thm:compress}. Here $E$ counts input edge records,
+including possible repetitions, $N$ counts distinct keys, and
+$h=\ceil{\log(2N)}$. Internal copies of a key retain its original label.
+
+If $E\le256N$, keep the input, removing duplicates by two stable counting
+sorts on vertex identifiers. Otherwise, if $E\ge Nh$, sort all keys by comparisons
+and return the chain of consecutive keys. These two cases cover every
+input with $h\le256$.
+
+In the remaining range $256N<E<Nh$, we alternately merge groups of edge
+tails and groups of edge heads.
+Each group has a representative key. A single comparison between two
+representatives can certify many original edges.
+
+The challenge is to find which comparisons to keep without scanning
+the entire input in every round. During the merges we scan only sampled
+lists. Two forests record the merges. A final traversal of a compressed
+prefix tree recovers enough representative pairs to cover all input edges.
+If the random construction exceeds an explicit budget, we discard it
+and return the sorted chain.
+
+\subsection{Alternating merges}
+
+\step{Leaves}
+Set $D=\ceil{E/N}\le h$. For each key, partition its outgoing edge
+records into blocks of size $D$, with a possibly shorter last block.
+Each block is a left leaf, labelled by the key. Do the same for incoming
+records to form right leaves. Thus every input record identifies one leaf
+on each side. Parallel records can belong to different leaf pairs.
+Each side has at most $N+E/D\le2N$ leaves.
+
+Initially each leaf forms an active cluster, represented by its label.
+A cluster always consists of leaves on just one side. Its representative
+is a real key and may come from outside the cluster. Distinct clusters
+can have the same representative. Two active clusters $A$ on the left
+and $B$ on the right are adjacent if an input record joins their leaves.
+Write $a,b$ for their representatives. The pair is \emph{valid} if it is
+adjacent and $a\le b$. Equality means the same key.
+
+\step{Parameters}
+Let $P_t=2^{t(t+3)/2}$ for $t\ge0$, and $T=\min\{t:P_t\ge h\}$.
+Round $t=1,\ldots,T$ consists of a left step followed by a right step.
+Write $B_t=2^{t+2}$. A sample includes each active cluster of the specified
+side independently with probability $1/B_t$, using $t+2$ fresh fair bits
+per cluster and accepting exactly the all-zero outcome. Sample by
+cluster identity, even for equal representatives.
+
+\step{Left step}
+Sample the right clusters. For each left cluster $A$, choose a sampled
+$B$ making a valid pair with $A$ and minimizing $b$, breaking ties by
+cluster identifier. Retire $A$ permanently if there is no choice.
+Group the other left clusters by the identity of the chosen $B$.
+Cut each group into blocks of $B_t$ clusters, except possibly the last.
+Each block becomes a new left cluster, the union of its members' leaf
+sets, represented by $b$. Make it the parent
+of each constituent cluster, even for a singleton block. For each child
+with representative $a$, emit $a\to b$ if $a<b$.
+
+\step{Right step}
+Sample the new left clusters independently. Each right cluster chooses
+a sampled valid neighbor maximizing $a$, using the same tie rule.
+Apply the same retirement, grouping and blocking rules to the right side.
+A parent now has representative $a$ and emits $a\to b$ to each child
+representative $b>a$. Both sides keep their parent pointers as forests.
+
+For instance, suppose two left clusters with representatives $a_1,a_2$
+choose the same sampled right cluster with representative $b$.
+They may now share a parent labelled $b$. A previously valid neighbor
+with representative $c<b$ ceases to be valid. Any neighbor with
+representative $c\ge b$ remains valid, since either left representative
+can now reach $b$. This is why the left step chooses the smallest sampled
+representative it can use.
+
+\step{Path invariant}
+Every active left leaf's key reaches its current representative, and a
+current right representative reaches each of its leaves' keys. This follows
+by induction along the emitted edges, allowing zero-length paths.
+Left representatives never decrease and right ones never increase.
+Call an input record valid while both of its leaves belong to active
+clusters forming a valid pair. Its valid states form an initial segment
+of the process.
+A \emph{loss} is a valid pair of clusters at the start of a step whose
+records become invalid in that step, including by retirement.
+Count it once, regardless of the number of supporting records.
+
+\step{Final chain}
+Sort all remaining active representatives together, remove equal keys,
+and link consecutive keys in increasing order. Every input record still
+valid is now covered. For other records we will emit at most one extra
+edge per loss. We need never generate a list of all adjacent cluster pairs.
+
+\step{Relation to cluster sampling}
+As in Baswana and Sen~\cite[\S4, Observation 4.1 and Lemma 4.1]{bs},
+we can charge neighbors before the first sampled cluster in a suitable
+order. Here the order depends on which endpoint is updated. We must
+certify each lost directed comparison and recover the necessary links
+without listing the neighborhoods in that order.
+
+\subsection{Recovering edges from the two forests}
+
+For a valid pair $(A,B)$, adding $a\to b$ if $a<b$ covers every record
+between their leaves by the path invariant. For any such record $x\to y$,
+the output contains
+\[
+  x\leadsto a\longrightarrow b\leadsto y .
+\]
+When $a=b$ the middle step is empty. Finding the last valid pair separately for each record
+could take $O(ET)$ time. We instead find a valid pair shared by a whole
+set of records.
+
+\step{Read time backwards}
+State $s$ is the situation after $s$ steps, $0\le s\le2T$.
+Leaves in each forest are at level zero. Parents created in round $t$
+are at level $t$. In state $s$ we need the ancestors at levels
+$\ceil{s/2}$ on the left and $\floor{s/2}$ on the right.
+A retired cluster is the root of its tree, at a level less than $T$.
+Conceptually extend each such root up to level $T$ with a unary chain
+of dummy ancestors, each making the pair invalid. Keep the original
+root identifier, distinct for every tree. The dummy ancestors need
+no storage.
+
+Each parent at level $t$ numbers its children starting at zero, using
+$t+2$ bits per child number. Dummy ancestors use zero. Name an input
+record by its two root identifiers and a string of $2T$ fields. From
+the most significant field to the least, the string is
+\[
+    R_T,\ L_T,\ R_{T-1},\ L_{T-1},\ \ldots,\ R_1,\ L_1 ,
+\]
+where $R_t$ and $L_t$ indicate the child taken from level $t$ towards
+the specified right and left leaves. This order undoes the right step
+before the left step of each round.
+
+For a fixed root pair, a prefix of $d$ complete fields specifies exactly
+the ancestor pair in state $2T-d$. Conversely, that pair uniquely determines
+the root pair and prefix, since every node has a unique path to its root.
+Thus distinct records with the same prefix can all use the same pair
+of representatives whenever it is valid.
+
+\step{Compress the trie}
+For each root pair that occurs, form the trie of its strings.
+Keep the root, the branching nodes and one leaf per distinct full string.
+Suppress all other nodes, retaining the original field depths.
+There are $O(E)$ retained nodes in total. Label each with one descendant
+record as a witness. Its two ancestors suffice to test validity.
+
+Start the following traversal at each retained root, using the two
+representatives $a,b$ of a valid node $v$.
+\[
+\begin{array}{l}
+ \text{\scshape Cover}(v)\\
+ \quad\textbf{if }v\text{ is valid }\textbf{then}\\
+ \qquad\textbf{if }v\text{ is not a root and }a<b
+       \text{ \textbf{then} emit }a\to b\\
+ \qquad\textbf{return}\\
+ \quad\textbf{for each }\text{retained child }w\text{ of }v
+       \text{ \textbf{do} }\text{\scshape Cover}(w)
+\end{array}
+\]
+A valid root is already covered by the final chain. At every other
+stopping node, the path invariant proves coverage. Every branch ends
+at a valid leaf if it has not stopped earlier, since state zero describes
+an input comparison. Hence every input edge is certified, and all
+emitted edges are strictly increasing.
+
+\step{Counting the added edges}
+The compressed arc into each nonroot stopping node goes from an invalid
+pair to a valid one. In the uncompressed trie it contains exactly one
+transition from invalid to valid. In forward time that transition is a
+loss. Different compressed arcs contain disjoint sets of original trie
+arcs. A loss at step $s$ fixes the old pair at state $s-1$ and hence
+a unique prefix of length $2T-s+1$ for that root pair. Its incoming
+trie edge undoes step $s$, even for retirement into a dummy parent.
+Thus no two nonroot stops charge the same loss.
+The algorithm only tests the endpoints of compressed arcs. It never
+has to locate the transition inside an arc.
+
+\subsection{Implementation and budgets}
+
+\step{Sampled lists}
+Keep the input records with both leaf pointers. Each active cluster
+holds a linked list of all records incident to its leaves, with a separate
+copy on each side. Concatenate lists in constant time per child. During a
+left step, scan only the lists of sampled right clusters. For each record,
+follow parent pointers from the left leaf to its current cluster,
+skipping retired endpoints. Test validity and update the best choice
+of that left cluster. Records in the same current cluster pair give the same candidate. The
+right step is symmetric. Each lookup in round $t$ takes $O(t)$ time.
+Bucket the clusters by the chosen neighbor using a list head on each
+sampled cluster. Only current clusters need initialization.
+
+\step{Packed fields}
+The number of bits in a string, excluding root identifiers, is
+\[
+ b=2\sum_{t=1}^T(t+2)=T(T+5)=O(\log h),
+\]
+by $P_{T-1}<h$. Before starting the merges, test whether $b>\floor{\log_2 N}$.
+If so, use the sorted chain directly.
+This occurs only for bounded $N$. Otherwise a string fits in one word.
+Precompute the field offsets. During a traversal of each forest from
+roots to leaves, pass down a word initially zero, inserting one child
+number per arc by a shift and a bitwise OR. Missing fields and fields
+of the other side remain zero. The bitwise OR of the two leaf words is the
+record's string.
+
+\step{Building the compressed tries}
+During the traversals number the actual roots on each side consecutively
+from zero for use as bucket indices. Keep the original identifiers for
+tie breaking. Use stable counting sorts on the string, right root and left root, in
+that order. The ranges have sizes at most $N,2N,2N$. Collapse identical
+triples. Within each root pair, the highest set bit of the XOR of two
+consecutive strings identifies their first unequal field. Precompute
+the common field count for every nonzero XOR in $O(2^b+b)$ time by
+tabulating highest bit indices using halving, then mapping bits to fields.
+
+Maintain the path to the last inserted leaf on a stack. Start each trie
+with its root and first leaf. For the next string with common field
+count $d$, pop all nodes deeper than $d$. If the stack top is shallower
+than $d$, insert a branching node at $d$ between the top and the last
+popped node and push it. Attach the new leaf and push it. Lexicographic
+order makes all descendants of any prefix consecutive, so each node
+is pushed once and popped at most once. Use the current record as
+witness for each new node.
+
+\step{Ancestor queries}
+Attach the two queries of each retained node to its witness leaves.
+Traverse each actual forest again, keeping the current path indexed
+by level. At a leaf, any query above its actual root is a dummy.
+All other queries take one array lookup. This costs linear time in
+forest size plus $E$, including the subsequent traversal of the tries.
+
+\step{Budgets}
+At the start of each step in round $t$, let $\ell,r$ be the active counts
+and let $Z$ count the records scanned in that step. Let $R$ count final
+active clusters on both sides and $Q$ count emitted edges before deduplication.
+Sum over individual steps and impose the caps
+\[
+ W=\sum(t+2)(\ell+r)\le256N,\quad V=\sum tZ\le64E,\quad
+ hR\le64N,\quad Q\le256N .
+\]
+Check $W$ before sampling, $V$ while scanning, $hR$ before sorting, and
+$Q$ while emitting. Stop before exceeding any cap and return the sorted
+chain. Counters use a constant number of words. Outside the merge loop the parameter setup costs $O(N)$ as well. $W$ bounds random bits and the work of building the forests, $V$ pays for scans, and $hR$ pays for sorting representatives.
+Deduplicate by endpoint identifiers. Thus an attempt takes $O(N+E)$ time
+and space, apart from sorting all keys on fallback.
+
+\subsection{Probability of exceeding a budget}
+
+Analyze the process without caps. Let $C_t$ be the larger active count
+after round $t$, with $C_0\le2N$. Neither side's count increases.
+Each leaf carries at most $D$ records and a parent at level $t$
+has at most $B_t$ children. Thus each cluster has at most
+\[
+ D\prod_{t=1}^T B_t=D\,2^T P_T\le8h^4=:J
+\]
+records, since $2^T\le2h$ and $P_T=2^{T+1}P_{T-1}\le4h^2$.
+
+\step{One step}
+Condition on the entire history before a step in round $t$. Let $S$ count
+the sampled clusters, $Z$ the scanned records and $F$ the losses in this step.
+The last column bounds the change when one cluster's inclusion is toggled.
+\[
+\begin{array}{c|c|c}
+ &\text{conditional mean at most}&\text{change at most}\\ \hline
+ S&C_{t-1}/B_t&1\\
+ Z&E/B_t&J\\
+ F&B_tC_{t-1}&J^2
+\end{array}
+\]
+The first two rows follow by counting the clusters and their disjoint lists.
+For the last, consider a left step. Order the distinct valid neighbors
+of one left cluster by increasing representative, with the prescribed
+tie rule. Only neighbors before the first sample can be lost.
+If no sample occurs, all are lost. The expected length of this initial
+unsampled segment is at most $\sum_{j\ge1}(1-1/B_t)^j\le B_t$.
+Changing one sample affects at most $J$ neighboring left clusters, each
+with at most $J$ neighbors. Regrouping may change other blocks but it
+does not change the representative chosen by any unaffected cluster.
+The right step uses decreasing order.
+
+Apply~\eqref{eq:bd} to each row $X$ conditionally, with at most $2N$
+independent indicators and differences at most $J^2$. Setting $u=N^{2/3}$ gives
+\[
+ \Pr\{X>\mathbb E[X\mid\text{history}]+u\mid\text{history}\}
+ \le \exp(-u^2/(4NJ^4)).
+\]
+Remove the conditioning and take a union bound over the three rows and
+$2T$ steps. Since $T\le h$, the failure probability is bounded as in
+\eqref{eq:time}. No sensitivity estimate across different steps is needed.
+
+\step{Totals}
+Suppose all these bounds hold. Each updated side has at most
+$S+C_{t-1}/B_t$ clusters by the block rule. Hence
+\[
+ C_t\le 2C_{t-1}/B_t+u\le2N/P_t+2u ,
+\]
+by induction using $P_t/P_{t-1}=B_t/2\ge4$. As $B_T\le8h$ and
+$P_{t-1}\ge4^{t-1}$, the additive errors below are $O(uh^2)=o(N)$.
+\begin{align*}
+ W&\le4\sum_t(t+2)C_{t-1}\le(320/9)N+o(N),&
+ hR&\le2hC_T\le4N+o(N),\\
+ V&\le2\sum_t t(E/B_t+u)\le E+o(N),&
+ \sum F&\le2\sum_t(B_tC_{t-1}+u)\le64N+o(N).
+\end{align*}
+Here $\sum_{t\ge1}t/B_t=1/2$ and $\sum_{t\ge1}B_t/P_{t-1}\le16$.
+In particular, the leading bound for $W$ uses
+$8N\sum_{t\ge1}(t+2)4^{1-t}=(320/9)N<36N$ with the split leaves.
+For the uncapped process the same $36N$ is a strict upper bound on
+$\E W$. In fact each side separately has expected count at most $2N/P_t$
+after round $t$, by conditioning on its step and adding the two previous
+expected counts divided by $B_t$ (the left count can only decrease before
+the right step). This expectation argument does not replace the
+simultaneous bounds on the steps.
+
+The geometric estimates here use
+$B_t/P_{t-1}\le 8\cdot 2^{1-t}$ and
+$\sum_{t\ge1}t2^{-t}=2$.
+The number of links is at most $2\sum_t C_{t-1}\le16N/3+o(N)$.
+Adding $R$ and $\sum F$ gives $Q\le74N+o(N)$.
+Thus all caps hold for large $N$. Even on fallback the cost is
+$O(E+Nh)$, so \eqref{eq:time} implies linear expected time. This proves Theorem~\ref{thm:compress}.\hfill$\square$
+
+\section*{Formal verification of the forest results}
+\addcontentsline{toc}{section}{Formal verification of the forest results}
+The separate companion \texttt{companion/forest-multiselection-lean.zip}
+has SHA-256 digest\par
+{\footnotesize\noindent\texttt{7dc8e0ba42aed12e4657805e083bd747fd58f52da4edf418e6b9ca513fd6e750}.}\par
+Run \texttt{bash verify.sh} in the extracted directory to build the proofs,
+audit axioms and replay them in the Lean kernel. Results 1--9 of the
+forest paper in \texttt{PROOFS.md} correspond here to Theorem~\ref{thm:forest}
+and results 14--21, in order.
+\par\smallskip
+\noindent\begin{tabular}{@{}ll@{}}
+  Proof commit (Lean v4.24.0) & \texttt{9a01976314addf2e811f2a65dbf74c2c6cb949fc}\\
+  mathlib v4.24.0 & \texttt{f897ebcf72cd16f89ab4577d0c826cd14afaafc7}
+\end{tabular}
+\par\smallskip
+
+\texttt{Forest.Labelled.paper} proves Theorem~\ref{thm:pointwise}
+with $D(\pi)\le272n+13\log M$. Lean also verifies
+Lemmas~\ref{lem:low}--\ref{lem:entropy} and the lower bound on
+comparisons plus label writes in Theorem~\ref{thm:forest}.
+For the upper bounds in Theorem~\ref{thm:forest} and Proposition~\ref{prop:algorithm},
+it verifies correctness and abstract operation counts under a soft-heap
+contract. For the forest case of Corollary~\ref{cor:rank} it verifies the comparison-tree
+equivalence, information lower bound and abstract work bound.
+
+For Proposition~\ref{prop:gap}, Lean bounds the absolute error by $4n$.
+Three results in \texttt{Forest.Gap} concern the same family.
+\begin{itemize}
+\item \texttt{extraction\_gap} bounds extract-min calls from below in
+successful trials for singleton leaf batches.
+\item \texttt{leaf\_retry\_gap} includes failed trials for those batches.
+\item \texttt{retry\_gap} gives the lower bound
+$2\log M+\tfrac12 n\log\log n-10n$ over the entire execution.
+\end{itemize}
+
+Lean covers only the structural inequality in Corollary~\ref{cor:mixed}.
+The inward-chain algorithm, the baseline in Section~\ref{sec:single}
+and all RAM time and space bounds lie outside the formalization.
+\texttt{Forest.Labelled.time\_bound} assumes the cost bound discussed
+in Section~\ref{sec:heap}.
+We make no claim of
+formal verification of the general DAG time or probability bounds.
+
+\section*{AI methodology}
+\addcontentsline{toc}{section}{AI methodology}
+OpenAI Codex contributed substantially to the formulation of the problem,
+the literature search, the design of the algorithms and the development
+of the counting and running-time proofs. It also generated and ran
+counterexample searches and component tests, developed the Lean proofs
+for forests, and assisted with drafting, revision, typesetting and
+checking. Claude provided feedback on an earlier manuscript on rooted
+forests. The computations address selected cases only. Independent human
+verification of the proofs, references and scope of the contributions
+remains pending.
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begingroup
+\small
+\begin{thebibliography}{99}
+\raggedright
+\setlength{\itemsep}{4pt}
+\setlength{\parskip}{0pt}
+\bibitem{online}
+J.~Barbay, A.~Gupta, S.~R.~Satti and J.~Sorenson.
+\href{https://doi.org/10.1016/j.jda.2015.11.001}{Near-optimal online
+multiselection in internal and external memory}.
+\emph{J. Discrete Algorithms} 36, 3--17, 2016.
+The third author is listed as S.~Srinivasa Rao in
+\href{https://arxiv.org/abs/1206.5336v3}{arXiv:1206.5336v3}.
+
+\bibitem{barbay}
+J.~Barbay, C.~Ochoa and S.~R.~Satti.
+\href{https://arxiv.org/abs/1608.06666v2}{Synergistic sorting, multiselection and
+deferred data structures on multisets}. arXiv:1608.06666v2, 2016.
+
+\bibitem{bs}
+S.~Baswana and S.~Sen.
+\href{https://doi.org/10.1002/rsa.20130}{A simple and linear time
+randomized algorithm for computing sparse spanners in weighted graphs}.
+\emph{Random Structures \& Algorithms} 30(4), 532--563, 2007.
+
+\bibitem{berendsohn}
+B.~A. Berendsohn.
+\href{https://arxiv.org/abs/2610.32731v1}{Selection under partial information}.
+arXiv:2610.32731v1, 2026.
+
+\bibitem{sync}
+B.~A. Berendsohn, E.~Gorbachev and L.~Kozma.
+\href{https://arxiv.org/abs/2608.07134v2}{The sync heap: Delete first, ask questions later}.
+arXiv:2608.07134v2, 2026.
+
+\bibitem{bfprt}
+M.~Blum, R.~W. Floyd, V.~Pratt, R.~L. Rivest and R.~E. Tarjan.
+\href{https://doi.org/10.1016/S0022-0000(73)80033-9}{Time bounds for selection}.
+\emph{J. Comput. Syst. Sci.} 7(4), 448--461, 1973.
+
+\bibitem{brodal}
+G.~S. Brodal.
+\href{https://doi.org/10.1137/1.9781611976496.2}{Soft sequence heaps}.
+In \emph{SOSA}, 14--24, 2021.
+Also available as \href{https://arxiv.org/abs/2008.05398v1}{arXiv:2008.05398v1}.
+
+\bibitem{cardinal}
+J.~Cardinal, S.~Fiorini, G.~Joret, R.~M. Jungers and J.~I. Munro.
+\href{https://doi.org/10.1137/090759860}{An efficient algorithm for partial order production}.
+\emph{SIAM J. Comput.} 39(7), 2927--2940, 2010.
+\href{https://arxiv.org/abs/0811.2572v2}{arXiv:0811.2572v2}.
+
+\bibitem{cpp}
+S.~H. Chan, I.~Pak and G.~Panova.
+\href{https://doi.org/10.1137/22M1532317}{Effective poset inequalities}.
+\emph{SIAM J. Discrete Math.} 37(3), 1842--1880, 2023.
+\href{https://arxiv.org/abs/2205.02798v3}{arXiv:2205.02798v3}.
+
+\bibitem{deloof}
+K.~De Loof, B.~De Baets and H.~De Meyer.
+\href{https://doi.org/10.1016/j.ins.2006.04.003}{On the random generation and counting
+of weak order extensions of a poset with given class cardinalities}.
+\emph{Inform. Sci.} 177(1), 220--230, 2007.
+
+\bibitem{frederickson}
+G.~N. Frederickson.
+\href{https://doi.org/10.1006/inco.1993.1030}{An optimal algorithm for selection in a min-heap}.
+\emph{Inform. Comput.} 104(2), 197--214, 1993.
+
+\bibitem{haeupler}
+B.~Haeupler, R.~Hlad\'{\i}k, J.~Iacono, V.~Rozho\v{n}, R.~E. Tarjan and J.~T\v{e}tek.
+\href{https://doi.org/10.1007/s00453-026-01387-3}{Fast and simple sorting using partial information}.
+\emph{Algorithmica} 88(3), article~41, 2026.
+\href{https://arxiv.org/abs/2404.04552v4}{arXiv:2404.04552v4}.
+
+\bibitem{ws}
+B.~Haeupler, R.~Hlad\'{\i}k, V.~Rozho\v{n} and R.~E. Tarjan.
+\href{https://arxiv.org/abs/2607.24621v1}{Heaps and their working sets}. arXiv:2607.24621v1, 2026.
+
+\bibitem{kmms}
+K.~Kaligosi, K.~Mehlhorn, J.~I. Munro and P.~Sanders.
+\href{https://doi.org/10.1007/11523468_9}{Towards optimal multiple selection}.
+In \emph{ICALP}, 103--114, 2005.
+\href{https://ae.iti.kit.edu/documents/people/sanders/papers/KMMS05.pdf}{Authors' version}.
+
+\bibitem{kkzz}
+H.~Kaplan, L.~Kozma, O.~Zamir and U.~Zwick.
+\href{https://doi.org/10.4230/OASIcs.SOSA.2019.5}{Selection from heaps, row-sorted matrices,
+and $X+Y$ using soft heaps}.
+In \emph{SOSA}, OASIcs 69, 5:1--5:21, 2019.
+Theorem~3 corresponds to Theorem~3.3 in
+\href{https://arxiv.org/abs/1802.07041v1}{arXiv:1802.07041v1}.
+
+\bibitem{lillo}
+A.~Lillo and M.~Rosas.
+\href{https://arxiv.org/abs/2612.18870v1}{Record partitions determine rooted forests:
+a Hopf-algebraic approach}. arXiv:2612.18870v1, 2026.
+
+\bibitem{ubheap}
+D.~Rutschmann.
+\href{https://arxiv.org/abs/2604.12653v2}{Sorting under partial information with
+optimal preprocessing time via unified bound heaps}.
+In \emph{FOCS}, 2026. \href{https://arxiv.org/abs/2604.12653v2}{arXiv:2604.12653v2}.
+
+\bibitem{selectable}
+B.~Sandlund and L.~Zhang.
+\href{https://doi.org/10.1137/1.9781611977073.78}{Selectable heaps and optimal lazy search trees}.
+In \emph{SODA}, 1962--1975, 2022.
+\href{https://arxiv.org/abs/2011.11772v3}{arXiv:2011.11772v3}.
+
+\bibitem{schonhage}
+A.~Sch\"onhage.
+\href{https://www.numdam.org/item/AST_1976__38-39__229_0/}{The production of partial orders}.
+\emph{Ast\'erisque} 38--39, 229--246, 1976.
+
+\bibitem{hoog}
+I.~van der Hoog, E.~Rotenberg and D.~Rutschmann.
+\href{https://doi.org/10.1137/1.9781611978315.26}{Simpler optimal sorting from a directed acyclic graph}.
+In \emph{SOSA}, 350--355, 2025.
+\href{https://arxiv.org/abs/2407.21591v6}{arXiv:2407.21591v6}.
+\end{thebibliography}
+\endgroup
+\end{document}
