@@ -51,6 +51,14 @@ uniformly toward or away from its root.
 | 39–42 | Specified ranks, limitations, extensions and open questions |
 | 47–48 | Formal verification, AI methodology and references |
 
+## Formal verification
+
+- [DAG proofs and verification instructions](companion/dag/) include the joint counting
+  inequality in Theorem 6 and selected parts of the algorithm analysis.
+  The complete time and probability guarantees of Theorem 1 remain open in Lean.
+- [Forest proofs](companion/forest-multiselection-lean.zip) are the snapshot identified
+  on page 47. The DAG development is a separate supplement.
+
 ## Reproducing the paper
 
 Run `bash check-paper.sh` with Bash, GNU coreutils, Info-ZIP and a full
